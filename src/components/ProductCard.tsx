@@ -1,52 +1,68 @@
-import { useState } from "react";
 import type { Product } from "../data/products";
 import { formatPrice } from "../utils/format";
 
 type Props = {
   product: Product;
+  onAdd: (product: Product) => void;
+  isFavorite?: boolean;
+  onToggleFavorite?: (productId: number) => void;
 };
 
-export default function ProductCard({ product }: Props) {
+export default function ProductCard({
+  product,
+  onAdd,
+  isFavorite = false,
+  onToggleFavorite,
+}: Props) {
   const outOfStock = product.stock === 0;
-  const [isFavorite, setIsFavorite] = useState(false);
 
   return (
     <article className={`product-card ${outOfStock ? "is-out" : ""}`}>
       <div className="product-image-wrap">
         <img src={product.image} alt={product.name} loading="lazy" />
+        <span className="card-tag">{product.category}</span>
+        {outOfStock && <span className="badge-out">Hết hàng</span>}
+
         <button
           type="button"
-          className={`favorite-btn ${isFavorite ? "is-favorite" : ""}`}
-          aria-label={
-            isFavorite
-              ? `Bỏ ${product.name} khỏi danh sách yêu thích`
-              : `Thêm ${product.name} vào danh sách yêu thích`
-          }
-          aria-pressed={isFavorite}
-          onClick={() => setIsFavorite((favorite) => !favorite)}
+          className={`fav-btn ${isFavorite ? "active" : ""}`}
+          onClick={() => onToggleFavorite?.(product.id)}
+          aria-label={isFavorite ? "Bỏ yêu thích" : "Thêm vào yêu thích"}
+          title={isFavorite ? "Bỏ yêu thích" : "Thêm vào yêu thích"}
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill={isFavorite ? "currentColor" : "none"}
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
           </svg>
         </button>
-        {outOfStock ? (
-          <span className="badge-out">Hết hàng</span>
-        ) : (
-          product.stock <= 7 && <span className="badge-low">Còn {product.stock}</span>
-        )}
       </div>
 
       <div className="product-body">
-        <span className="product-category">{product.category}</span>
         <h3 className="product-title" title={product.name}>
           {product.name}
         </h3>
-        <div className="product-footer">
+
+        <div className="product-meta">
           <p className="product-price">{formatPrice(product.price)}</p>
-          <button className="btn" disabled={outOfStock}>
-            {outOfStock ? "Tạm hết hàng" : "+ Thêm vào giỏ"}
-          </button>
         </div>
+
+        <button
+          type="button"
+          className="btn-add"
+          disabled={outOfStock}
+          onClick={() => onAdd(product)}
+        >
+          {outOfStock ? "Hết hàng" : "+ Thêm vào giỏ"}
+        </button>
       </div>
     </article>
   );

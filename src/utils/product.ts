@@ -1,26 +1,39 @@
-import type { Product } from "../data/products.ts";
+import type { Product } from "../data/products";
+
+export type SortOrder = "asc" | "desc";
 
 export type ProductFilter = {
   category?: string;
   keyword?: string;
   maxPrice?: number;
-  sort?: "asc" | "desc";
+  sort?: SortOrder;
 };
 
+// Hàm chuyển chuỗi tiếng Việt có dấu thành không dấu, chữ thường
+export function normalizeText(str: string): string {
+  return str
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase()
+    .trim();
+}
+
 export function getCategories(items: Product[]): string[] {
-  return [...new Set(items.map((p) => p.category))];
+  return Array.from(new Set(items.map((p) => p.category)));
 }
 
 export function filterProducts(items: Product[], filter: ProductFilter): Product[] {
   let result = [...items];
 
-  if (filter.category && filter.category !== "Tất cả") {
+  if (filter.category) {
     result = result.filter((p) => p.category === filter.category);
   }
 
-  if (filter.keyword) {
-    const kw = filter.keyword.trim().toLowerCase();
-    result = result.filter((p) => p.name.toLowerCase().includes(kw));
+  if (filter.keyword && filter.keyword.trim() !== "") {
+    const cleanKeyword = normalizeText(filter.keyword);
+    result = result.filter((p) => normalizeText(p.name).includes(cleanKeyword));
   }
 
   if (filter.maxPrice !== undefined) {
@@ -36,13 +49,16 @@ export function filterProducts(items: Product[], filter: ProductFilter): Product
   return result;
 }
 
-export function searchByPriceRange(products: Product[], min: number, max: number): Product[] {
-  return products.filter((p) => p.price >= min && p.price <= max);
+export function searchByPriceRange(items: Product[], min: number, max: number): Product[] {
+  return items.filter((p) => p.price >= min && p.price <= max);
 }
 
-export function groupByCategory(products: Product[]): Record<string, number> {
-  return products.reduce<Record<string, number>>((acc, product) => {
-    acc[product.category] = (acc[product.category] ?? 0) + 1;
+export function groupByCategory(items: Product[]): Record<string, Product[]> {
+  return items.reduce<Record<string, Product[]>>((acc, item) => {
+    if (!acc[item.category]) {
+      acc[item.category] = [];
+    }
+    acc[item.category].push(item);
     return acc;
   }, {});
 }
