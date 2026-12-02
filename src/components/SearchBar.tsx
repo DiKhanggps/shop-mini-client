@@ -3,17 +3,21 @@ import type { SortOrder } from "../utils/product";
 type Props = {
   category: string;
   sort: SortOrder | "";
+  inStockOnly: boolean;
   categories: string[];
   onCategoryChange: (value: string) => void;
   onSortChange: (value: SortOrder | "") => void;
+  onInStockChange: (checked: boolean) => void;
 };
 
 export default function SearchBar({
   category,
   sort,
+  inStockOnly,
   categories,
   onCategoryChange,
   onSortChange,
+  onInStockChange,
 }: Props) {
   return (
     <div className="filter-toolbar">
@@ -37,17 +41,28 @@ export default function SearchBar({
         ))}
       </div>
 
-      <div className="sort-box">
-        <label htmlFor="sort-select">Sắp xếp:</label>
-        <select
-          id="sort-select"
-          value={sort}
-          onChange={(e) => onSortChange(e.target.value as SortOrder | "")}
-        >
-          <option value="">Mặc định</option>
-          <option value="asc">Giá: Thấp đến Cao</option>
-          <option value="desc">Giá: Cao đến Thấp</option>
-        </select>
+      <div className="filter-actions">
+        <label className="stock-checkbox">
+          <input
+            type="checkbox"
+            checked={inStockOnly}
+            onChange={(e) => onInStockChange(e.target.checked)}
+          />
+          <span>Chỉ hiện sản phẩm còn hàng</span>
+        </label>
+
+        <div className="sort-box">
+          <label htmlFor="sort-select">Sắp xếp:</label>
+          <select
+            id="sort-select"
+            value={sort}
+            onChange={(e) => onSortChange(e.target.value as SortOrder | "")}
+          >
+            <option value="">Mặc định</option>
+            <option value="asc">Giá: Thấp đến Cao</option>
+            <option value="desc">Giá: Cao đến Thấp</option>
+          </select>
+        </div>
       </div>
     </div>
   );

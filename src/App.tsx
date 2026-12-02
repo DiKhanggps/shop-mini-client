@@ -21,12 +21,14 @@ function App() {
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<SortOrder | "">("");
+  const [inStockOnly, setInStockOnly] = useState(false);
   const [showCart, setShowCart] = useState(false);
 
   const visibleProducts = filterProducts(products, {
     keyword,
     category: category || undefined,
     sort: sort || undefined,
+    inStockOnly,
   });
 
   const handleAdd = (product: Product) => {
@@ -40,6 +42,10 @@ function App() {
 
   const handleRemove = (productId: number) => {
     setCart((prev) => removeFromCart(prev, productId));
+  };
+
+  const handleClearCart = () => {
+    setCart([]);
   };
 
   const handleToggleFavorite = (productId: number) => {
@@ -88,9 +94,11 @@ function App() {
         <SearchBar
           category={category}
           sort={sort}
+          inStockOnly={inStockOnly}
           categories={getCategories(products)}
           onCategoryChange={setCategory}
           onSortChange={setSort}
+          onInStockChange={setInStockOnly}
         />
 
         <div id="featured">
@@ -113,6 +121,7 @@ function App() {
             items={cart}
             onChangeQuantity={handleChangeQuantity}
             onRemove={handleRemove}
+            onClear={handleClearCart}
             onClose={() => setShowCart(false)}
           />
         </>

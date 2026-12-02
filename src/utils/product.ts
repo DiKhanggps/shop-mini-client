@@ -7,9 +7,9 @@ export type ProductFilter = {
   keyword?: string;
   maxPrice?: number;
   sort?: SortOrder;
+  inStockOnly?: boolean;
 };
 
-// Hàm chuyển chuỗi tiếng Việt có dấu thành không dấu, chữ thường
 export function normalizeText(str: string): string {
   return str
     .normalize("NFD")
@@ -26,6 +26,10 @@ export function getCategories(items: Product[]): string[] {
 
 export function filterProducts(items: Product[], filter: ProductFilter): Product[] {
   let result = [...items];
+
+  if (filter.inStockOnly) {
+    result = result.filter((p) => p.stock > 0);
+  }
 
   if (filter.category) {
     result = result.filter((p) => p.category === filter.category);
