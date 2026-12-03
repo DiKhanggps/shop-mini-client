@@ -46,7 +46,7 @@ export default function CartPage() {
             <path d="M14 11v6" />
             <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
           </svg>
-          <span>Xóa tất cả</span>
+          <span>Xóa hết</span>
         </button>
       </div>
 
@@ -157,7 +157,7 @@ export default function CartPage() {
                 <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
               </svg>
             </div>
-            <h3 id="confirm-clear-title">Xóa toàn bộ giỏ hàng?</h3>
+            <h3 id="confirm-clear-title">Xóa hết giỏ hàng?</h3>
             <p>
               Tất cả <strong>{items.length} sản phẩm</strong> trong giỏ hàng sẽ bị
               xóa và không thể hoàn tác. Bạn có chắc chắn muốn tiếp tục?
@@ -178,7 +178,7 @@ export default function CartPage() {
                   setConfirmClearOpen(false);
                 }}
               >
-                Xóa tất cả
+                Xóa hết
               </button>
             </div>
           </div>

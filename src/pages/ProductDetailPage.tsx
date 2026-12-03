@@ -1,86 +1,157 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import ProductCard from "../components/ProductCard";
 import type { Product } from "../data/products";
-import { getProductById } from "../services/productService";
 import { useCart } from "../hooks/useCart";
+import { getProductById, getProducts } from "../services/productService";
+
+const formatPrice = (price: number) => price.toLocaleString("vi-VN") + " đ";
 
 export default function ProductDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { add } = useCart();
 
-  const [product, setProduct] = useState<Product | undefined>(undefined);
+  const [product, setProduct] = useState<Product | null>(null);
+  const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [quantity, setQuantity] = useState(1);
+  const [notFound, setNotFound] = useState(false);
+  const [qty, setQty] = useState(1);
 
   useEffect(() => {
+    const productId = Number(id);
+    if (Number.isNaN(productId)) {
+      setNotFound(true);
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
-    setQuantity(1);
-    getProductById(Number(id))
-      .then((p) => setProduct(p))
+    setNotFound(false);
+    setQty(1);
+
+    Promise.all([getProductById(productId), getProducts()])
+      .then(([found, allProducts]) => {
+        if (!found) {
+          setNotFound(true);
+          return;
+        }
+        setProduct(found);
+
+        const related = allProducts
+          .filter((item) => item.category === found.category && item.id !== found.id)
+          .slice(0, 3);
+        setRelatedProducts(related);
+      })
+      .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <p className="container status">Đang tải...</p>;
-  if (!product) {
+  if (loading) return <p className="container status">Đang tải chi tiết sản phẩm...</p>;
+
+  if (notFound || !product) {
     return (
       <div className="container status">
-        <p>Không tìm thấy sản phẩm.</p>
-        <Link to="/" className="back-link">← Về trang chủ</Link>
+        <h2>Không tìm thấy sản phẩm</h2>
+        <Link to="/" className="back-link">
+          ← Quay lại trang chủ
+        </Link>
       </div>
     );
   }
 
-  const handleBuy = () => {
-    add(product, quantity);
-    navigate("/cart");
-  };
+  const outOfStock = product.stock <= 0;
 
   return (
     <div className="container">
+      <div className="category-breadcrumb">
+        <Link to="/" className="back-link">
+          ← Trang chủ
+        </Link>
+        <span> / </span>
+        <Link
+          to={`/category/${encodeURIComponent(product.category)}`}
+          className="back-link"
+        >
+          {product.category}
+        </Link>
+      </div>
+
       <div className="detail">
         <img src={product.image} alt={product.name} />
+
         <div className="detail-info">
-          <span className="product-category">{product.category}</span>
+          <Link
+            to={`/category/${encodeURIComponent(product.category)}`}
+            className="detail-category-link"
+          >
+            Danh mục: {product.category}
+          </Link>
+
           <h1>{product.name}</h1>
-          <p className="product-price detail-price">
-            {product.price.toLocaleString("vi-VN")} đ
-          </p>
+          <p className="detail-price">{formatPrice(product.price)}</p>
           <p className="detail-desc">
-            {product.description || "Sản phẩm thiết kế tối giản, chất lượng cao từ TheMuziHouse."}
+            {product.description ||
+              "Sản phẩm thiết kế tối giản theo phong cách Nhật Bản, bền bỉ và tiện dụng cho không gian sống hằng ngày."}
           </p>
-          <p className="detail-stock">Còn lại: <strong>{product.stock}</strong> sản phẩm</p>
-          {product.stock > 0 ? (
-            <div className="detail-actions">
-              <input
-                type="number"
-                min={1}
-                max={product.stock}
-                value={quantity}
-                onChange={(e) => {
-                  const val = Math.max(1, Math.min(product.stock, Number(e.target.value) || 1));
-                  setQuantity(val);
-                }}
-              />
-              <button type="button" className="btn" onClick={handleBuy}>
-                Mua ngay
-              </button>
-              <button
-                type="button"
-                className="btn-outline"
-                onClick={() => add(product, quantity)}
-              >
-                + Thêm vào giỏ
-              </button>
-            </div>
-          ) : (
-            <span className="badge-out">Hết hàng</span>
-          )}
-          <div style={{ marginTop: "20px" }}>
-            <Link to="/" className="back-link">← Tiếp tục xem sản phẩm khác</Link>
+          <p className="detail-stock">
+            Tình trạng:{" "}
+            <strong>{outOfStock ? "Hết hàng" : `Còn ${product.stock} sản phẩm`}</strong>
+          </p>
+
+          <div className="detail-actions">
+            <input
+              type="number"
+              min={1}
+              max={Math.max(1, product.stock)}
+              value={qty}
+              disabled={outOfStock}
+              onChange={(e) => {
+                const val = Math.max(1, Math.min(product.stock, Number(e.target.value) || 1));
+                setQty(val);
+              }}
+            />
+            <button
+              type="button"
+              className="btn-outline"
+              disabled={outOfStock}
+              onClick={() => add(product, qty)}
+            >
+              {outOfStock ? "Hết hàng" : "+ Thêm vào giỏ"}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              disabled={outOfStock}
+              onClick={() => {
+                add(product, qty);
+                navigate("/cart");
+              }}
+            >
+              Mua ngay
+            </button>
           </div>
         </div>
       </div>
+
+      {relatedProducts.length > 0 && (
+        <section className="related-section" aria-label="Sản phẩm tương tự">
+          <div className="related-head">
+            <h2 className="section-title">Sản phẩm tương tự</h2>
+            <Link
+              to={`/category/${encodeURIComponent(product.category)}`}
+              className="back-link"
+            >
+              Xem tất cả trong {product.category} →
+            </Link>
+          </div>
+          <div className="related-grid">
+            {relatedProducts.map((item) => (
+              <ProductCard key={item.id} product={item} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
