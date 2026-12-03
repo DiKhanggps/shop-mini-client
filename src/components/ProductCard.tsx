@@ -1,69 +1,50 @@
+import { Link } from "react-router";
 import type { Product } from "../data/products";
-import { formatPrice } from "../utils/format";
+import { useCart } from "../hooks/useCart";
 
 type Props = {
   product: Product;
-  onAdd: (product: Product) => void;
   isFavorite?: boolean;
   onToggleFavorite?: (productId: number) => void;
 };
 
-export default function ProductCard({
-  product,
-  onAdd,
-  isFavorite = false,
-  onToggleFavorite,
-}: Props) {
+export default function ProductCard({ product, isFavorite = false, onToggleFavorite }: Props) {
+  const { add } = useCart();
   const outOfStock = product.stock === 0;
 
   return (
-    <article className={`product-card ${outOfStock ? "is-out" : ""}`}>
-      <div className="product-image-wrap">
-        <img src={product.image} alt={product.name} loading="lazy" />
-        <span className="card-tag">{product.category}</span>
-        {outOfStock && <span className="badge-out">Hết hàng</span>}
-
-        <button
-          type="button"
-          className={`fav-btn ${isFavorite ? "active" : ""}`}
-          onClick={() => onToggleFavorite?.(product.id)}
-          aria-label={isFavorite ? "Bỏ yêu thích" : "Thêm vào yêu thích"}
-          title={isFavorite ? "Bỏ yêu thích" : "Thêm vào yêu thích"}
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill={isFavorite ? "currentColor" : "none"}
-            stroke="currentColor"
-            strokeWidth="1.9"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+    <div className="product-card">
+      <div className="product-thumb-wrap">
+        <Link to={`/products/${product.id}`}>
+          <img src={product.image} alt={product.name} loading="lazy" />
+        </Link>
+        {onToggleFavorite && (
+          <button
+            type="button"
+            className={`fav-btn ${isFavorite ? "active" : ""}`}
+            onClick={() => onToggleFavorite(product.id)}
+            aria-label="Yêu thích"
           >
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-          </svg>
-        </button>
+            {isFavorite ? "♥" : "♡"}
+          </button>
+        )}
       </div>
-
       <div className="product-body">
-        <h3 className="product-title" title={product.name}>
-          {product.name}
-        </h3>
-
-        <div className="product-meta">
-          <p className="product-price">{formatPrice(product.price)}</p>
-        </div>
-
+        <span className="product-category">{product.category}</span>
+        <Link to={`/products/${product.id}`} className="product-title-link">
+          <h3>{product.name}</h3>
+        </Link>
+        <p className="product-price">{product.price.toLocaleString("vi-VN")} đ</p>
+        {outOfStock && <span className="badge-out">Hết hàng</span>}
         <button
           type="button"
-          className="btn-add"
+          className="btn"
           disabled={outOfStock}
-          onClick={() => onAdd(product)}
+          onClick={() => add(product)}
         >
           {outOfStock ? "Hết hàng" : "+ Thêm vào giỏ"}
         </button>
       </div>
-    </article>
+    </div>
   );
 }

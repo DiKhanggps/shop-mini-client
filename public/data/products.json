@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "name": "Áo choàng tắm vải xô hữu cơ",
+    "price": 790000,
+    "image": "/ao chang tam.webp",
+    "category": "Phòng tắm",
+    "stock": 14,
+    "description": "Chất liệu vải xô cotton hữu cơ mềm mại, thấm hút nước nhanh và thoáng khí, mang lại cảm giác thư giãn sau khi tắm."
+  },
+  {
+    "id": 2,
+    "name": "Áo gối cotton dệt kim",
+    "price": 165000,
+    "image": "/ao_goi.webp",
+    "category": "Phòng ngủ",
+    "stock": 25,
+    "description": "Vải thun cotton dệt kim co giãn nhẹ nhàng như áo phông, êm ái với làn da và dễ dàng tháo giặt hằng ngày."
+  },
+  {
+    "id": 3,
+    "name": "Ghế bập bênh thư giãn",
+    "price": 4990000,
+    "image": "/ghe bap benh thu gian.webp",
+    "category": "Nội thất",
+    "stock": 4,
+    "description": "Khung gỗ tự nhiên chắc chắn kết hợp đệm ngồi êm ái, thiết kế công thái học nâng đỡ lưng và cổ khi đọc sách, nghỉ ngơi."
+  },
+  {
+    "id": 4,
+    "name": "Ghế ngồi bệt tựa lưng",
+    "price": 1290000,
+    "image": "/ghe ngoi bet.webp",
+    "category": "Nội thất",
+    "stock": 9,
+    "description": "Khớp gập điều chỉnh nhiều góc độ linh hoạt, lớp đệm dày dặn phù hợp cho không gian phòng khách tối giản kiểu Nhật."
+  },
+  {
+    "id": 5,
+    "name": "Khăn dệt tổ ong đa năng",
+    "price": 199000,
+    "image": "/khan det.webp",
+    "category": "Phòng tắm",
+    "stock": 30,
+    "description": "Bề mặt dệt nổi cấu trúc tổ ong giúp tăng diện tích tiếp xúc, thấm hút tốt và khô nhanh, hạn chế ẩm mốc."
+  },
+  {
+    "id": 6,
+    "name": "Máy khuếch tán tinh dầu siêu âm",
+    "price": 1190000,
+    "image": "/may khuech tan tinh dau.webp",
+    "category": "Gia dụng",
+    "stock": 12,
+    "description": "Sử dụng sóng siêu âm tạo làn sương mịn lan tỏa hương tinh dầu tự nhiên, tích hợp đèn LED ánh sáng ấm dịu mắt."
+  },
+  {
+    "id": 7,
+    "name": "Máy khuếch tán tinh dầu cỡ lớn",
+    "price": 1690000,
+    "image": "/may khuech tan tinh dau 01.webp",
+    "category": "Gia dụng",
+    "stock": 6,
+    "description": "Dung tích bình chứa lớn hoạt động liên tục nhiều giờ liền, phù hợp cho phòng khách hoặc phòng ngủ diện tích rộng."
+  },
+  {
+    "id": 8,
+    "name": "Quạt đối lưu không khí",
+    "price": 1490000,
+    "image": "/quat doi luu khong khi.webp",
+    "category": "Điện tử",
+    "stock": 8,
+    "description": "Thiết kế cánh quạt khí động học tạo luồng gió xoáy luân chuyển không khí đều khắp phòng, vận hành êm ái tiết kiệm điện."
+  },
+  {
+    "id": 9,
+    "name": "Sofa thư giãn hạt xốp",
+    "price": 2490000,
+    "image": "/sofa thu gian.webp",
+    "category": "Nội thất",
+    "stock": 0,
+    "description": "Ruột chứa hàng triệu hạt vi xốp ôm sát theo từng tư thế ngồi hoặc nằm, vỏ bọc cotton dày bền tháo rời giặt được."
+  },
+  {
+    "id": 10,
+    "name": "Thảm chùi chân nhà tắm",
+    "price": 249000,
+    "image": "/tham nha tam.webp",
+    "category": "Phòng tắm",
+    "stock": 18,
+    "description": "Sợi cotton dệt mật độ cao thấm hút nước tức thì dưới lòng bàn chân, đế chống trượt an toàn trên sàn gạch."
+  },
+  {
+    "id": 11,
+    "name": "Thảm trải sàn dệt thủ công",
+    "price": 1890000,
+    "image": "/tham.webp",
+    "category": "Nội thất",
+    "stock": 7,
+    "description": "Gam màu trung tính hài hòa với mọi không gian nội thất gỗ, sợi dệt êm chân và không bám bụi."
+  },
+  {
+    "id": 12,
+    "name": "Sôcôla Đen phủ hạt điều",
+    "price": 69000,
+    "image": "/Sôcôla Đen phủ hạt điều.webp",
+    "category": "Thực phẩm",
+    "stock": 40,
+    "description": "Hạt điều rang giòn rụm phủ lớp sôcôla đen đậm vị cacao, ít ngọt, thích hợp dùng kèm trà chiều."
+  },
+  {
+    "id": 13,
+    "name": "Sôcôla Tiramisu",
+    "price": 69000,
+    "image": "/Sôcôla Tiramisu.webp",
+    "category": "Thực phẩm",
+    "stock": 35,
+    "description": "Hương vị phô mai mascarpone béo nhẹ hòa quyện cùng bột cacao thơm dịu tan chảy ngay đầu lưỡi."
+  },
+  {
+    "id": 14,
+    "name": "Sôcôla Yuzi",
+    "price": 69000,
+    "image": "/Sôcôla Yuzi.webp",
+    "category": "Thực phẩm",
+    "stock": 28,
+    "description": "Sự kết hợp thanh mát giữa vị chua dịu đặc trưng của trái thanh yên Yuzu Nhật Bản và sôcôla trắng."
+  }
+]

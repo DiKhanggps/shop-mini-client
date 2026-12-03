@@ -1,10 +1,9 @@
-import ProductCard from "./ProductCard";
 import type { Product } from "../data/products";
+import ProductCard from "./ProductCard";
 
 type Props = {
   title: string;
   items: Product[];
-  onAdd: (product: Product) => void;
   favorites?: number[];
   onToggleFavorite?: (productId: number) => void;
 };
@@ -12,25 +11,21 @@ type Props = {
 export default function ProductList({
   title,
   items,
-  onAdd,
   favorites = [],
   onToggleFavorite,
 }: Props) {
   return (
-    <section>
-      <h2 className="section-title">
-        {title} <small>({items.length})</small>
-      </h2>
+    <section className="product-section">
+      <h2>{title}</h2>
       {items.length === 0 ? (
         <p className="empty">Không tìm thấy sản phẩm phù hợp.</p>
       ) : (
         <div className="product-grid">
-          {items.map((p) => (
+          {items.map((item) => (
             <ProductCard
-              key={p.id}
-              product={p}
-              onAdd={onAdd}
-              isFavorite={favorites.includes(p.id)}
+              key={item.id}
+              product={item}
+              isFavorite={favorites.includes(item.id)}
               onToggleFavorite={onToggleFavorite}
             />
           ))}

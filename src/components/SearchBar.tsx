@@ -4,37 +4,58 @@ type Props = {
   category: string;
   sort: SortOrder | "";
   inStockOnly: boolean;
+  showFavoritesOnly: boolean;
+  favoriteCount: number;
   categories: string[];
   onCategoryChange: (value: string) => void;
   onSortChange: (value: SortOrder | "") => void;
   onInStockChange: (checked: boolean) => void;
+  onToggleFavoritesOnly: () => void;
 };
 
 export default function SearchBar({
   category,
   sort,
   inStockOnly,
+  showFavoritesOnly,
+  favoriteCount,
   categories,
   onCategoryChange,
   onSortChange,
   onInStockChange,
+  onToggleFavoritesOnly,
 }: Props) {
   return (
     <div className="filter-toolbar">
       <div className="category-pills" role="tablist" aria-label="Danh mục sản phẩm">
         <button
           type="button"
-          className={`pill-btn ${category === "" ? "active" : ""}`}
-          onClick={() => onCategoryChange("")}
+          className={`pill-btn ${!showFavoritesOnly && category === "" ? "active" : ""}`}
+          onClick={() => {
+            if (showFavoritesOnly) onToggleFavoritesOnly();
+            onCategoryChange("");
+          }}
         >
           Tất cả
         </button>
+
+        <button
+          type="button"
+          className={`pill-btn pill-fav ${showFavoritesOnly ? "active" : ""}`}
+          onClick={onToggleFavoritesOnly}
+        >
+          ♥ Yêu thích ({favoriteCount})
+        </button>
+
         {categories.map((c) => (
           <button
             key={c}
             type="button"
-            className={`pill-btn ${category === c ? "active" : ""}`}
-            onClick={() => onCategoryChange(c)}
+            className={`pill-btn ${!showFavoritesOnly && category === c ? "active" : ""}`}
+            onClick={() => {
+              if (showFavoritesOnly) onToggleFavoritesOnly();
+              onCategoryChange(c);
+            }}
           >
             {c}
           </button>

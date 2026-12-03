@@ -1,0 +1,8 @@
+[
+  { "id": 1, "name": "Áo thun basic", "price": 150000, "image": "https://placehold.co/400x300?text=Ao+thun", "category": "Thời trang", "stock": 12, "description": "Áo thun cotton 100%, form regular, thấm hút mồ hôi tốt." },
+  { "id": 2, "name": "Quần jean slim", "price": 420000, "image": "https://placehold.co/400x300?text=Quan+jean", "category": "Thời trang", "stock": 5, "description": "Quần jean co giãn nhẹ, ống đứng ôm vừa." },
+  { "id": 3, "name": "Tai nghe Bluetooth", "price": 690000, "image": "https://placehold.co/400x300?text=Tai+nghe", "category": "Điện tử", "stock": 0, "description": "Tai nghe không dây, pin 20 giờ, kết nối Bluetooth 5.3." },
+  { "id": 4, "name": "Bình giữ nhiệt 500ml", "price": 185000, "image": "https://placehold.co/400x300?text=Binh+nuoc", "category": "Gia dụng", "stock": 20, "description": "Bình inox 2 lớp, giữ nóng 12 giờ, giữ lạnh 24 giờ." },
+  { "id": 5, "name": "Balo laptop 15 inch", "price": 550000, "image": "https://placehold.co/400x300?text=Balo", "category": "Phụ kiện", "stock": 8, "description": "Balo chống sốc cho laptop đến 15,6 inch, nhiều ngăn." },
+  { "id": 6, "name": "Chuột không dây", "price": 245000, "image": "https://placehold.co/400x300?text=Chuot", "category": "Điện tử", "stock": 15, "description": "Chuột không dây 2.4 GHz, pin AA dùng khoảng 12 tháng." }
+]
