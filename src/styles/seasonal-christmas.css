@@ -1,0 +1,136 @@
+/* V3 Step 02 — Christmas 2026. Scoped accents; no scroll or stacking changes. */
+.announcement.announcement--christmas {
+  background: var(--color-pine, #284638);
+  color: var(--cream, #faf6ec);
+}
+.announcement--christmas .season-announcement-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 28px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.4;
+}
+.announcement--christmas .season-announcement-link svg { flex: none; }
+.announcement--christmas .season-announcement-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.campaign-stage.campaign-christmas { background: var(--color-pine, #284638); }
+.campaign-stage.campaign-christmas .campaign-copy .eyebrow { color: #e8d5a6; }
+.campaign-stage.campaign-christmas .campaign-copy h1 { color: var(--cream, #faf6ec); }
+.campaign-stage.campaign-christmas .campaign-copy p { color: #e6e9df; }
+.campaign-stage.campaign-christmas .campaign-copy .campaign-cta {
+  background: var(--brand, #790b13);
+  color: #fff;
+  border: 1px solid #d9bca4;
+}
+.campaign-stage.campaign-christmas .campaign-copy .campaign-cta:hover { background: var(--brand-hover, #59070d); color: #fff; }
+.campaign-stage.campaign-christmas .campaign-cta:focus-visible { outline: 2px solid var(--cream, #faf6ec); outline-offset: 3px; }
+.campaign-christmas .campaign-photo img { object-position: center 60%; }
+.campaign-christmas .campaign-season-credit { display: block; color: #e6e9df; font-size: 11px; margin-top: 12px; }
+.campaign--seasonal .campaign-tabs button:first-child { color: var(--color-pine, #284638); }
+.campaign--seasonal .campaign-tabs button:first-child.selected { background: var(--surface-cream, #faf6ec); color: var(--brand, #790b13); }
+
+/* Christmas collection — a single editorial heading, no decorative frame.
+   Scope the changes to this collection; keep Shop the Look and all cart logic. */
+.editor-picks.christmas-feature {
+  border-top: 0;
+  padding-top: 0;
+  margin-block: clamp(32px, 3.5vw, 56px) clamp(36px, 4vw, 64px);
+}
+.christmas-feature > .section-heading {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: clamp(18px, 2vw, 26px);
+}
+.christmas-feature > .section-heading > div { min-width: 0; flex: 1 1 360px; }
+.christmas-feature > .section-heading .eyebrow {
+  display: block;
+  color: var(--color-pine, #284638);
+  font-size: 11px;
+  letter-spacing: .12em;
+  font-weight: 600;
+}
+.christmas-feature > .section-heading h2 {
+  font-size: clamp(24px, 2.25vw, 32px);
+  line-height: 1.25;
+  font-weight: 500;
+  margin: 7px 0 0;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.christmas-feature > .section-heading p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 6px 0 0;
+  color: var(--text-muted, #6c645b);
+}
+.christmas-feature > .section-heading .text-link {
+  color: var(--brand, #790b13);
+  font-weight: 500;
+  font-size: 14px;
+  max-width: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-align: left;
+  text-underline-offset: 4px;
+}
+.christmas-feature .product-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px clamp(16px, 2vw, 28px);
+}
+.christmas-feature .product-thumb-wrap {
+  aspect-ratio: 1;
+  background: var(--bg-subtle, #f5f4f0);
+  border: 0;
+  border-radius: 2px;
+}
+/* Preserve the complete photograph. Do not recolor or crop the real product. */
+.christmas-feature .product-thumb-wrap > a > img.product-primary-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: normal;
+}
+.christmas-feature .product-body { padding-top: 12px; }
+@media (max-width: 960px) {
+  .christmas-feature .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .christmas-feature > .section-heading { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .christmas-feature > .section-heading > div { flex: 0 1 auto; width: 100%; }
+  .christmas-feature .product-grid { gap: 24px 12px; }
+}
+
+@media (max-width: 1100px) {
+  .campaign--seasonal .campaign-tabs { gap: 0; }
+  .campaign--seasonal .campaign-tabs button { flex: 1; }
+}
+@media (max-width: 760px) {
+  .announcement--christmas .announcement-inner { justify-content: space-between; flex-wrap: wrap; }
+  .announcement--christmas .season-tagline { display: none; }
+  .announcement--christmas .season-announcement-link { flex: 1 1 auto; justify-content: flex-start; }
+  .campaign--seasonal .campaign-inner { min-height: 340px; }
+  .campaign--seasonal .campaign-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campaign--seasonal .campaign-tabs button { min-height: 44px; }
+  .campaign--seasonal .campaign-tabs button:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .christmas-feature > .section-heading { align-items: flex-start; }
+}
+@media (max-width: 360px) {
+  .announcement--christmas .announcement-inner { justify-content: center; gap: 4px 12px; }
+  .announcement--christmas .season-announcement-link { flex-basis: 100%; justify-content: center; }
+}

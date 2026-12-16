@@ -1,0 +1,70 @@
+/* V2 — scoped cart drawer; existing cart and checkout styles stay unchanged. */
+.header button.cart-btn { border: 0; background: transparent; padding: 0; }
+.header button.cart-btn:hover { background: var(--brand-soft); }
+.cart-drawer-toast-action { border: 0; background: transparent; padding: 4px; font: inherit; font-weight: 600; color: var(--brand); }
+html:has(.cart-drawer[open]) { overflow: hidden; scrollbar-gutter: stable; scroll-padding-top: 0; }
+.cart-drawer {
+  position: fixed; inset: 0 0 0 auto; margin: 0;
+  width: min(460px, 100%); max-width: 100%; height: 100vh; height: 100dvh; max-height: 100%;
+  padding: 0; border: 0; background: var(--bg-surface); color: var(--text-main);
+  overflow: hidden; box-shadow: -10px 0 40px #302c281a;
+}
+.cart-drawer[open] { animation: cart-drawer-enter 260ms cubic-bezier(.22,.61,.36,1); }
+.cart-drawer::backdrop { background: #302c285e; animation: cart-drawer-backdrop 220ms ease-out; }
+@keyframes cart-drawer-enter { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes cart-drawer-backdrop { from { opacity: 0; } to { opacity: 1; } }
+.cart-drawer-panel { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+.cart-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 24px; border-bottom: 1px solid var(--border); }
+.cart-drawer-eyebrow { color: var(--brand); font-size: 10px; font-weight: 600; letter-spacing: 1.5px; margin-bottom: 6px; }
+.cart-drawer-head h2 { font-family: var(--font-family-body); font-size: 24px; font-weight: 500; }
+.cart-drawer-head h2 span { color: var(--text-muted); font-size: 16px; }
+.cart-drawer-close { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: transparent; color: var(--brand); }
+.cart-drawer-close:hover { background: var(--brand-soft); }
+.cart-drawer-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 24px; }
+.cart-drawer-sync { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.cart-drawer-text-button, .cart-drawer-remove { border: 0; background: transparent; color: var(--brand); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }
+.cart-drawer-notice, .cart-drawer-feedback { background: var(--surface-cream); color: var(--brand); font-size: 13px; line-height: 1.5; padding: 10px; margin-bottom: 8px; overflow-wrap: anywhere; }
+.cart-drawer-feedback { display: flex; gap: 8px; align-items: center; justify-content: space-between; background: var(--bg-subtle); color: var(--text-main); }
+.cart-drawer-feedback.is-warning { background: var(--surface-cream); color: var(--brand); }
+.cart-drawer-feedback button { border: 0; background: transparent; color: inherit; flex-shrink: 0; min-width: 32px; min-height: 32px; font-size: 20px; }
+.cart-drawer-items { list-style: none; }
+.cart-drawer-item { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.cart-drawer-image { align-self: start; aspect-ratio: 1; background: var(--bg-subtle); overflow: hidden; border-radius: var(--radius-sm); }
+.cart-drawer-image img { width: 100%; height: 100%; object-fit: contain; }
+.cart-drawer-info { min-width: 0; display: grid; gap: 5px; font-size: 14px; line-height: 1.4; }
+.cart-drawer-name { font-weight: 500; overflow-wrap: anywhere; }
+.cart-drawer-unit, .cart-drawer-stock { color: var(--text-muted); font-size: 12px; }
+.cart-drawer-stock.is-unavailable { color: var(--brand); }
+.cart-drawer-line-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.cart-drawer-qty { display: inline-grid; grid-template-columns: 40px minmax(30px, auto) 40px; border: 1px solid var(--border); align-items: center; text-align: center; }
+.cart-drawer-qty button { border: 0; background: transparent; color: var(--brand); min-height: 40px; font-size: 18px; }
+.cart-drawer-qty button:not(:disabled):hover { background: var(--brand-soft); }
+.cart-drawer-line-total { color: var(--brand); font-weight: 600; }
+.cart-drawer-empty { min-height: 210px; display: grid; align-content: center; justify-items: center; text-align: center; gap: 12px; padding: 24px 0; color: var(--text-muted); }
+.cart-drawer-empty svg { color: var(--brand); }
+.cart-drawer-empty h3 { font-size: 18px; color: var(--text-main); font-weight: 500; }
+.cart-drawer-empty p { font-size: 14px; }
+.cart-drawer-foot { border-top: 1px solid var(--border); padding: 16px 24px max(20px, env(safe-area-inset-bottom)); display: grid; gap: 10px; background: var(--bg-surface); }
+.cart-drawer-total { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.cart-drawer-total strong { color: var(--brand); font-size: 22px; font-weight: 600; overflow-wrap: anywhere; }
+.cart-drawer-foot > p { color: var(--text-muted); font-size: 12px; line-height: 1.5; }
+.cart-drawer-primary, .cart-drawer-outline { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; min-height: 44px; padding: 10px 14px; border: 1px solid var(--brand); border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; }
+.cart-drawer-primary { background: var(--brand); color: #fff; }
+.cart-drawer-primary:hover { background: var(--brand-hover); color: #fff; }
+.cart-drawer-outline { background: transparent; color: var(--brand); }
+.cart-drawer-outline:hover { background: var(--brand-soft); }
+.cart-drawer :focus-visible { outline-offset: 2px; }
+@media (max-width: 480px) {
+  .cart-drawer-head, .cart-drawer-foot { padding-inline: 16px; }
+  .cart-drawer-body { padding-inline: 16px; }
+  .cart-drawer-item { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; }
+}
+@media (max-height: 520px) {
+  .cart-drawer-panel { overflow-y: auto; overscroll-behavior: contain; }
+  .cart-drawer-body { flex: 1 0 auto; overflow: visible; }
+  .cart-drawer-head { padding-block: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-drawer[open], .cart-drawer::backdrop { animation: none; }
+  .cart-drawer button, .cart-drawer a { transition: none; }
+}

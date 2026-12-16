@@ -1,6 +1,7 @@
 export type MegaMenuGroup = {
   title: string;
   targetCategory?: string;
+  keyword?: string;
   items: { label: string; targetCategory?: string; keyword?: string }[];
 };
 

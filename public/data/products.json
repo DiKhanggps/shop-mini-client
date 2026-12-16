@@ -12,28 +12,43 @@
     "id": 2,
     "name": "Áo gối cotton dệt kim",
     "price": 165000,
-    "image": "/ao_goi.webp",
+    "image": "/images/muji/product-2-studio-1.jpg",
     "category": "Phòng ngủ",
     "stock": 25,
-    "description": "Vải thun cotton dệt kim co giãn nhẹ nhàng như áo phông, êm ái với làn da và dễ dàng tháo giặt hằng ngày."
+    "description": "Vải thun cotton dệt kim co giãn nhẹ nhàng như áo phông, êm ái với làn da và dễ dàng tháo giặt hằng ngày.",
+    "images": [
+      "/images/muji/product-2-studio-1.jpg",
+      "/images/muji/product-2-studio-2.jpg"
+    ]
   },
   {
     "id": 3,
     "name": "Ghế bập bênh thư giãn",
     "price": 4990000,
-    "image": "/ghe bap benh thu gian.webp",
+    "image": "/images/muji/product-3-6.jpg",
     "category": "Nội thất",
     "stock": 4,
-    "description": "Khung gỗ tự nhiên chắc chắn kết hợp đệm ngồi êm ái, thiết kế công thái học nâng đỡ lưng và cổ khi đọc sách, nghỉ ngơi."
+    "description": "Khung gỗ tự nhiên chắc chắn kết hợp đệm ngồi êm ái, thiết kế công thái học nâng đỡ lưng và cổ khi đọc sách, nghỉ ngơi.",
+    "images": [
+      "/images/muji/product-3-6.jpg",
+      "/images/muji/product-3-7.jpg",
+      "/images/muji/product-3-1.jpg",
+      "/images/muji/product-3-4.jpg",
+      "/images/muji/product-3-5.jpg"
+    ]
   },
   {
     "id": 4,
     "name": "Ghế ngồi bệt tựa lưng",
     "price": 1290000,
-    "image": "/ghe ngoi bet.webp",
+    "image": "/images/muji/product-4-studio-1.webp",
     "category": "Nội thất",
     "stock": 9,
-    "description": "Khớp gập điều chỉnh nhiều góc độ linh hoạt, lớp đệm dày dặn phù hợp cho không gian phòng khách tối giản kiểu Nhật."
+    "description": "Khớp gập điều chỉnh nhiều góc độ linh hoạt, lớp đệm dày dặn phù hợp cho không gian phòng khách tối giản kiểu Nhật.",
+    "images": [
+      "/images/muji/product-4-studio-1.webp",
+      "/images/muji/product-4-studio-2.webp"
+    ]
   },
   {
     "id": 5,
@@ -48,37 +63,65 @@
     "id": 6,
     "name": "Máy khuếch tán tinh dầu siêu âm",
     "price": 1190000,
-    "image": "/may khuech tan tinh dau.webp",
+    "image": "/images/muji/product-6-1.jpg",
     "category": "Gia dụng",
     "stock": 12,
-    "description": "Sử dụng sóng siêu âm tạo làn sương mịn lan tỏa hương tinh dầu tự nhiên, tích hợp đèn LED ánh sáng ấm dịu mắt."
+    "description": "Sử dụng sóng siêu âm tạo làn sương mịn lan tỏa hương tinh dầu tự nhiên, tích hợp đèn LED ánh sáng ấm dịu mắt.",
+    "images": [
+      "/images/muji/product-6-1.jpg",
+      "/images/muji/product-6-2.jpg",
+      "/images/muji/product-6-3.jpg",
+      "/images/muji/product-6-4.jpg",
+      "/images/muji/product-6-5.jpg",
+      "/images/muji/product-6-6.jpg"
+    ]
   },
   {
     "id": 7,
     "name": "Máy khuếch tán tinh dầu cỡ lớn",
     "price": 1690000,
-    "image": "/may khuech tan tinh dau 01.webp",
+    "image": "/images/muji/product-7-1.jpg",
     "category": "Gia dụng",
     "stock": 6,
-    "description": "Dung tích bình chứa lớn hoạt động liên tục nhiều giờ liền, phù hợp cho phòng khách hoặc phòng ngủ diện tích rộng."
+    "description": "Dung tích bình chứa lớn hoạt động liên tục nhiều giờ liền, phù hợp cho phòng khách hoặc phòng ngủ diện tích rộng.",
+    "images": [
+      "/images/muji/product-7-1.jpg",
+      "/images/muji/product-7-2.jpg",
+      "/images/muji/product-7-3.jpg",
+      "/images/muji/product-7-4.jpg",
+      "/images/muji/product-7-5.jpg",
+      "/images/muji/product-7-6.jpg"
+    ]
   },
   {
     "id": 8,
     "name": "Quạt đối lưu không khí",
     "price": 1490000,
-    "image": "/quat doi luu khong khi.webp",
+    "image": "/images/muji/product-8-2.jpg",
     "category": "Điện tử",
     "stock": 8,
-    "description": "Thiết kế cánh quạt khí động học tạo luồng gió xoáy luân chuyển không khí đều khắp phòng, vận hành êm ái tiết kiệm điện."
+    "description": "Thiết kế cánh quạt khí động học tạo luồng gió xoáy luân chuyển không khí đều khắp phòng, vận hành êm ái tiết kiệm điện.",
+    "images": [
+      "/images/muji/product-8-2.jpg",
+      "/images/muji/product-8-3.jpg",
+      "/images/muji/product-8-4.jpg",
+      "/images/muji/product-8-5.jpg",
+      "/images/muji/product-8-6.jpg",
+      "/images/muji/product-8-7.jpg"
+    ]
   },
   {
     "id": 9,
     "name": "Sofa thư giãn hạt xốp",
     "price": 2490000,
-    "image": "/sofa thu gian.webp",
+    "image": "/images/muji/product-9-studio-1.jpg",
     "category": "Nội thất",
-    "stock": 0,
-    "description": "Ruột chứa hàng triệu hạt vi xốp ôm sát theo từng tư thế ngồi hoặc nằm, vỏ bọc cotton dày bền tháo rời giặt được."
+    "stock": 10,
+    "description": "Ruột chứa hàng triệu hạt vi xốp ôm sát theo từng tư thế ngồi hoặc nằm, vỏ bọc cotton dày bền tháo rời giặt được.",
+    "images": [
+      "/images/muji/product-9-studio-1.jpg",
+      "/images/muji/product-9-studio-2.jpg"
+    ]
   },
   {
     "id": 10,
@@ -102,27 +145,39 @@
     "id": 12,
     "name": "Sôcôla Đen phủ hạt điều",
     "price": 69000,
-    "image": "/Sôcôla Đen phủ hạt điều.webp",
+    "image": "/images/muji/product-12-1.jpg",
     "category": "Thực phẩm",
     "stock": 40,
-    "description": "Hạt điều rang giòn rụm phủ lớp sôcôla đen đậm vị cacao, ít ngọt, thích hợp dùng kèm trà chiều."
+    "description": "Hạt điều rang giòn rụm phủ lớp sôcôla đen đậm vị cacao, ít ngọt, thích hợp dùng kèm trà chiều.",
+    "images": [
+      "/images/muji/product-12-1.jpg",
+      "/images/muji/product-12-2.jpg"
+    ]
   },
   {
     "id": 13,
     "name": "Sôcôla Tiramisu",
     "price": 69000,
-    "image": "/Sôcôla Tiramisu.webp",
+    "image": "/images/muji/product-13-1.jpg",
     "category": "Thực phẩm",
     "stock": 35,
-    "description": "Hương vị phô mai mascarpone béo nhẹ hòa quyện cùng bột cacao thơm dịu tan chảy ngay đầu lưỡi."
+    "description": "Hương vị phô mai mascarpone béo nhẹ hòa quyện cùng bột cacao thơm dịu tan chảy ngay đầu lưỡi.",
+    "images": [
+      "/images/muji/product-13-1.jpg",
+      "/images/muji/product-13-2.jpg"
+    ]
   },
   {
     "id": 14,
-    "name": "Sôcôla Yuzi",
+    "name": "Sôcôla Yuzu phủ hạnh nhân",
     "price": 69000,
-    "image": "/Sôcôla Yuzi.webp",
+    "image": "/images/muji/product-14-1.jpg",
     "category": "Thực phẩm",
     "stock": 28,
-    "description": "Sự kết hợp thanh mát giữa vị chua dịu đặc trưng của trái thanh yên Yuzu Nhật Bản và sôcôla trắng."
+    "description": "Sự kết hợp thanh mát giữa vị chua dịu đặc trưng của trái thanh yên Yuzu Nhật Bản và sôcôla trắng.",
+    "images": [
+      "/images/muji/product-14-1.jpg",
+      "/images/muji/product-14-2.jpg"
+    ]
   }
 ]

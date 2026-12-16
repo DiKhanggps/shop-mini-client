@@ -1,0 +1,7 @@
+/* Lab 7 — scoped to catalog pagination only */
+.catalog-pagination { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px; margin:32px 0 48px; color:#302c28; font-size:14px; }
+.catalog-pagination button { min-height:44px; padding:8px 18px; border:1px solid #790b13; border-radius:4px; color:#790b13; background:#fff; cursor:pointer; font:inherit; }
+.catalog-pagination button:hover:not(:disabled) { background:#790b13; color:#fff; }
+.catalog-pagination button:disabled { color:#70685f; background:#f5f4f0; border-color:#e4ded7; cursor:not-allowed; }
+.catalog-pagination button:focus-visible { outline:2px solid #790b13; outline-offset:3px; }
+@media (max-width:480px) { .catalog-pagination { gap:8px; margin:24px 0 32px; } .catalog-pagination button { padding:8px 12px; } }

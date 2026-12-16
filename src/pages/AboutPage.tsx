@@ -1,14 +1,4 @@
 import { Link } from "react-router";
-
 export default function AboutPage() {
-  return (
-    <div className="container status about-page">
-      <h2>Giới thiệu TheMuziHouse</h2>
-      <p>
-        Ứng dụng thương mại điện tử tối giản của môn Công nghệ lập trình hiện đại,
-        xây dựng bằng React, TypeScript và React Router.
-      </p>
-      <Link to="/" className="back-link">← Khám phá sản phẩm</Link>
-    </div>
-  );
+  return <div className="container about-page"><div className="about-copy"><span className="eyebrow">CÂU CHUYỆN CỦA CHÚNG MÌNH</span><h1>Một ngôi nhà.<br/>Nhiều điều <em>thân thương.</em></h1><p>Chúng mình tin rằng một không gian dễ chịu bắt đầu từ những điều rất nhỏ: chiếc ghế vừa vặn, tấm khăn mềm, hay mùi hương quen thuộc khi trở về.</p><p>TheMuziHouse tập hợp những món đồ thiết thực, với thiết kế giản dị và sắc màu hài hòa. Để bạn có thêm khoảng trống cho những điều thực sự quan trọng.</p><Link to="/" className="btn">Khám phá cửa hàng</Link><small className="project-note">Dự án học phần Công nghệ lập trình hiện đại.</small></div><img src="/ao_goi.webp" alt="Chất liệu cotton ấm áp trong không gian phòng ngủ"/></div>;
 }

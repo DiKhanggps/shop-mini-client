@@ -1,0 +1,105 @@
+/* TheMuziHouse — Editorial category discovery. Scoped to this component. */
+.shop-category-section {
+  margin-block: clamp(36px, 4.2vw, 64px);
+  color: var(--text-main);
+}
+.shop-category-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-20);
+  margin-bottom: var(--space-24);
+}
+.shop-category-heading h2 {
+  font-size: clamp(25px, 2.35vw, 34px);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -.025em;
+  line-height: 1.3;
+  margin-top: var(--space-8);
+}
+.shop-category-heading p {
+  color: var(--text-muted);
+  font-size: var(--font-size-14);
+  margin-top: var(--space-8);
+}
+.shop-category-browse {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  flex-shrink: 0;
+  font-size: var(--font-size-14);
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.shop-category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-24) var(--space-16);
+}
+.shop-category-card { display: flex; flex-direction: column; min-width: 0; text-decoration: none; }
+.shop-category-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  border-radius: 2px;
+}
+.shop-category-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .4s ease;
+}
+.shop-category-placeholder { color: var(--text-muted); display: grid; place-items: center; }
+.shop-category-placeholder svg { width: 44px; height: 44px; }
+.shop-category-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-12) 0;
+  border-bottom: 1px solid var(--border);
+  flex: 1;
+  transition: border-color .2s ease;
+}
+.shop-category-label { min-width: 0; }
+.shop-category-label h3 {
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transition: color .2s ease;
+}
+.shop-category-count { display: block; color: var(--text-muted); font-size: var(--font-size-12); margin-top: var(--space-4); }
+.shop-category-arrow { display: grid; place-items: center; flex: 0 0 30px; height: 30px; color: var(--brand); transition: transform .2s ease; }
+.shop-category-card:focus-visible, .shop-category-browse:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+.shop-category-card:focus-visible .shop-category-caption { border-color: var(--brand); }
+.shop-category-skeleton { min-width: 0; display: flex; flex-direction: column; gap: var(--space-10); }
+.shop-category-skeleton-image { width: 100%; aspect-ratio: 4 / 5; }
+@media (hover: hover) and (pointer: fine) {
+  .shop-category-card:hover .shop-category-media img { transform: scale(1.045); }
+  .shop-category-card:hover .shop-category-caption { border-color: var(--brand); }
+  .shop-category-card:hover h3 { color: var(--brand); }
+  .shop-category-card:hover .shop-category-arrow { transform: translateX(3px); }
+}
+@media (max-width: 1100px) {
+  .shop-category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24); }
+  .shop-category-media, .shop-category-skeleton-image { aspect-ratio: 1; }
+}
+@media (max-width: 600px) {
+  .shop-category-heading { align-items: flex-start; flex-direction: column; gap: var(--space-8); margin-bottom: var(--space-16); }
+  .shop-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16) var(--space-12); }
+  .shop-category-label h3 { font-size: var(--font-size-14); }
+  .shop-category-arrow { flex-basis: 24px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-category-section *, .shop-category-section *::after { transition: none !important; animation: none !important; }
+  .shop-category-card:hover .shop-category-media img, .shop-category-card:hover .shop-category-arrow { transform: none; }
+}

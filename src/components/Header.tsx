@@ -1,222 +1,61 @@
-import { useState } from "react";
-import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation, useSearchParams } from "react-router";
 import { useCart } from "../hooks/useCart";
-import { MEGA_NAV_ITEMS } from "../data/navigation";
-import type { NavMenuItem } from "../data/navigation";
+import LiveSearch from "./LiveSearch";
+import "../styles/seasonal-christmas.css";
 
-export default function Header() {
+import type { CategoryState } from "../services/categoryService";
+
+export default function Header({ catalog, onOpenCart, cartOpen }: { catalog: CategoryState; onOpenCart: () => void; cartOpen: boolean }) {
   const { count } = useCart();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
-
-  const keyword = searchParams.get("q") || "";
-  const activeMenu = MEGA_NAV_ITEMS.find((item) => item.id === activeMenuId);
-
-  const handleSearchChange = (value: string) => {
-    if (location.pathname !== "/") {
-      navigate(value ? `/?q=${encodeURIComponent(value)}` : "/");
-      return;
-    }
-
-    const next = new URLSearchParams(searchParams);
-    if (value) {
-      next.set("q", value);
-    } else {
-      next.delete("q");
-    }
-    setSearchParams(next, { replace: true });
-  };
-
-  const handleSelectFilter = (params: {
-    category?: string;
-    keyword?: string;
-    tag?: string;
-  }) => {
-    setActiveMenuId(null);
-    const next = new URLSearchParams();
-    if (params.category) next.set("category", params.category);
-    if (params.keyword) next.set("q", params.keyword);
-    if (params.tag) next.set("tag", params.tag);
-
-    const queryString = next.toString();
-    navigate(queryString ? `/?${queryString}#featured` : "/#featured");
-
-    setTimeout(() => {
-      document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" });
-    }, 80);
-  };
-
-  const handleTopItemClick = (item: NavMenuItem) => {
-    handleSelectFilter({
-      category: item.targetCategory,
-      tag: item.tag,
-    });
-  };
-
-  return (
-    <header
-      className="header"
-      onMouseLeave={() => setActiveMenuId(null)}
-    >
-      <div className="header-inner">
-        <Link
-          to="/"
-          className="logo"
-          onClick={() => setActiveMenuId(null)}
-        >
-          TheMuziHouse
+  const [params] = useSearchParams();
+  const { key } = useLocation();
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    // Hysteresis prevents repeated expand/shrink near the scroll threshold.
+    const update = () => {
+      // Freeze the current header height while the search has keyboard focus.
+      // Changing the sticky header's height during editing can shift the page.
+      if (document.activeElement?.closest(".live-search")) return;
+      setCompact(previous => previous ? window.scrollY > 80 : window.scrollY > 160);
+    };
+    const onFocusOut = (event: FocusEvent) => {
+      if (event.target instanceof Element && event.target.closest(".live-search")) {
+        // Wait for focus to settle, including focus moving within the search.
+        queueMicrotask(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    document.addEventListener("focusout", onFocusOut);
+    return () => {
+      window.removeEventListener("scroll", update);
+      document.removeEventListener("focusout", onFocusOut);
+    };
+  }, []);
+  return <>
+    <div className="announcement announcement--christmas">
+      <div className="announcement-inner">
+        <span className="season-tagline">Đồ dùng tốt. Cuộc sống dễ chịu.</span>
+        <Link className="season-announcement-link" to="/?tag=christmas#catalog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2l6 8h-3l5 7H4l5-7H6l6-8Zm0 15v5"/></svg>
+          Bộ sưu tập Giáng sinh <span aria-hidden="true">→</span>
         </Link>
-
-        <nav className="mega-nav" aria-label="Danh mục chính">
-          {MEGA_NAV_ITEMS.map((item) => {
-            const hasSubmenu = Boolean(item.columns && item.columns.length > 0);
-            const isOpen = activeMenuId === item.id;
-
-            return (
-              <div
-                key={item.id}
-                className={`mega-nav-item ${isOpen ? "open" : ""}`}
-                onMouseEnter={() => setActiveMenuId(hasSubmenu ? item.id : null)}
-              >
-                <button
-                  type="button"
-                  className="mega-nav-trigger"
-                  onClick={() => handleTopItemClick(item)}
-                  aria-expanded={hasSubmenu ? isOpen : undefined}
-                >
-                  <span>{item.label}</span>
-                  {hasSubmenu && (
-                    <svg
-                      className={`chevron-icon ${isOpen ? "rotated" : ""}`}
-                      width="13"
-                      height="13"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                  )}
-                </button>
-              </div>
-            );
-          })}
-        </nav>
-
-        <div className="header-search">
-          <span className="search-icon" aria-hidden="true">
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-          </span>
-          <input
-            type="text"
-            value={keyword}
-            onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Bạn đang muốn tìm kiếm gì?"
-            aria-label="Tìm kiếm sản phẩm"
-          />
-          {keyword && (
-            <button
-              type="button"
-              className="clear-search"
-              onClick={() => handleSearchChange("")}
-              aria-label="Xóa từ khóa"
-            >
-              ✕
-            </button>
-          )}
-        </div>
-
-        <Link
-          to="/cart"
-          className="cart-btn"
-          onClick={() => setActiveMenuId(null)}
-        >
-          <span>Giỏ hàng</span>
-          <span className="cart-badge">{count}</span>
-        </Link>
+        <Link to="/about">Về TheMuziHouse</Link>
       </div>
-
-      {activeMenu && activeMenu.columns && (
-        <div className="mega-dropdown">
-          <div className="mega-dropdown-inner">
-            <div className="mega-columns-grid">
-              {activeMenu.columns.map((group) => (
-                <div key={group.title} className="mega-group">
-                  <button
-                    type="button"
-                    className="mega-group-title"
-                    onClick={() =>
-                      handleSelectFilter({
-                        category: group.targetCategory || activeMenu.targetCategory,
-                      })
-                    }
-                  >
-                    {group.title}
-                  </button>
-                  {group.items.length > 0 && (
-                    <ul className="mega-group-list">
-                      {group.items.map((sub) => (
-                        <li key={sub.label}>
-                          <button
-                            type="button"
-                            className="mega-sub-link"
-                            onClick={() =>
-                              handleSelectFilter({
-                                category: sub.targetCategory,
-                                keyword: sub.keyword,
-                              })
-                            }
-                          >
-                            {sub.label}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            {activeMenu.highlights && (
-              <div className="mega-highlights">
-                {activeMenu.highlights.map((hl) => (
-                  <button
-                    key={hl.label}
-                    type="button"
-                    className="mega-highlight-link"
-                    onClick={() =>
-                      handleSelectFilter({
-                        category: hl.targetCategory,
-                        tag: hl.tag,
-                      })
-                    }
-                  >
-                    {hl.label}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+    </div>
+    <header className={`header${compact ? " header--compact" : ""}`}>
+      <div className="header-inner">
+        <Link to="/" className="logo" aria-label="TheMuziHouse — Trang chủ"><span>TheMuziHouse<small>ĐỒ TỐT CHO CUỘC SỐNG</small></span></Link>
+        <nav className="retail-nav" aria-label="Điều hướng chính">
+          <Link to="/#featured">Sản phẩm</Link>
+          {catalog.loading && <span role="status">Đang tải danh mục…</span>}
+          {catalog.error && <span role="status" title={catalog.error}>Danh mục chưa tải được</span>}
+          {catalog.categories.map(category => <NavLink key={category.id} to={`/category/${encodeURIComponent(category.name)}`}>{category.name}</NavLink>)}
+        </nav>
+        <LiveSearch key={key} initialQuery={params.get("q") || ""} />
+        <button type="button" onMouseDown={event => event.preventDefault()} onClick={event => { event.currentTarget.focus({ preventScroll: true }); onOpenCart(); }} aria-haspopup="dialog" aria-expanded={cartOpen} className="cart-btn" aria-label={`Giỏ hàng, ${count} sản phẩm`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span className="cart-badge">{count}</span></button>
+      </div>
     </header>
-  );
+  </>;
 }

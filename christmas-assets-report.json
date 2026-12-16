@@ -1,0 +1,135 @@
+[
+  {
+    "id": "noel-02",
+    "status": "PASS",
+    "sha256": "63b600f4af250a35f214c3e38fe837e30f4e6e53f1f0bc51b77cc2bc0dea34ba",
+    "source": "local",
+    "page": "https://www.ikea.com/us/en/p/vinterfint-side-plate-white-red-40633722/"
+  },
+  {
+    "id": "noel-05",
+    "status": "PASS",
+    "sha256": "b1dd3790135516f3ac9a1181eece21067d963e9f5bfa6ebd245ae39cd6481a3a",
+    "source": "local",
+    "page": "https://flyingtiger.com/products/mug-with-santas-face-400-ml-3058043"
+  },
+  {
+    "id": "noel-06",
+    "status": "PASS",
+    "sha256": "62f86b9e8e3a24dc2857835b31cef274318735a65a6cf80e082356964de8b9ce",
+    "source": "local",
+    "page": "https://flyingtiger.com/products/snowman-mug-400-ml-3058048?variant=48959215436124"
+  },
+  {
+    "id": "noel-07",
+    "status": "PASS",
+    "sha256": "eae269f3758888c602bf8c73ec60c8e599220e774e5a07d3d8aa41fb8ed5bd4d",
+    "source": "local",
+    "page": "https://flyingtiger.com/products/christmas-tree-mug-320-ml-3067630"
+  },
+  {
+    "id": "noel-08",
+    "status": "PASS",
+    "sha256": "2b7166ca0935dd14166e9028376dece5206a694fd68edca1b71610a0b4557f98",
+    "source": "local",
+    "page": "https://www.kindredgoods.us/products/reindeer-christmas-ceramic-mug-with-lid-spoon"
+  },
+  {
+    "id": "noel-09",
+    "status": "PASS",
+    "sha256": "bae1f0808184330cbf04b945eaf74f477231b625a89da43c9a7461fbe13cf5d5",
+    "source": "local",
+    "page": "https://www.next.co.uk/style/su539611/aw2378"
+  },
+  {
+    "id": "noel-10",
+    "status": "PASS",
+    "sha256": "7600310257da66deb2f21bebbdb0a4de8e9c34afff6a3faa213f01cacc1c6399",
+    "source": "local",
+    "page": "https://www.next.co.uk/style/su539606/aw2373"
+  },
+  {
+    "id": "noel-11",
+    "status": "PASS",
+    "sha256": "3dc1bdcc9d0bf871003702c4f4e00a3e313add3961145719c43a3dde4da7a80b",
+    "source": "local",
+    "page": "https://mudpie.com/products/reindeer-bow-handle-christmas-mug"
+  },
+  {
+    "id": "noel-12",
+    "status": "PASS",
+    "sha256": "a191bcfb0b6cd68b7f54db6d7d27beaf5c0888c07059ecef3324125ef20654e8",
+    "source": "local",
+    "page": "https://www.ikea.com/us/en/p/vinterfint-jar-with-lid-santa-claus-red-90646326/"
+  },
+  {
+    "id": "noel-13",
+    "status": "PASS",
+    "sha256": "d18fcd28ac23c0fa1b5e414ab79c2324d2065587ffe4f1fde18ddcc8bb21b1de",
+    "source": "local",
+    "page": "https://www.ikea.com/us/en/p/vinterfint-decoration-santa-claus-red-80636894/"
+  },
+  {
+    "id": "noel-14",
+    "status": "PASS",
+    "sha256": "d8e5e3c75a8e7264c556cb32a18ff464cd73602cadc995e89467ac9d0b487a9e",
+    "source": "local",
+    "page": "https://www.ikea.com/us/en/p/vinterfint-decoration-christmas-tree-shaped-green-20634379/"
+  },
+  {
+    "id": "noel-15",
+    "status": "PASS",
+    "sha256": "2984243884ecc4613ca536a3620c319e34892ed86a482ac9d4780786bac53d56",
+    "source": "local",
+    "page": "https://www.ikea.com/us/en/p/vinterfint-bowl-with-lid-bird-red-40636693/"
+  },
+  {
+    "id": "noel-16",
+    "status": "PASS",
+    "sha256": "9f8aecab8563ee5dddf05dbca09284a519428db554dfd3e1cd202304817aaa6b",
+    "source": "local",
+    "page": "https://www.ikea.com/us/en/p/vinterfint-tree-ornament-set-of-20-bauble-red-50633383/"
+  },
+  {
+    "id": "noel-17",
+    "status": "PASS",
+    "sha256": "8ae27c57884e37fc89c251565cffdae648974adcabcbea722225375f2d5ec126",
+    "source": "local",
+    "page": "https://www.ikea.com/us/en/p/vinterfint-tree-ornament-candy-cane-red-white-80640297/"
+  },
+  {
+    "id": "noel-18",
+    "status": "PASS",
+    "sha256": "e31e6b62390988ef4a9db2c7fe6dac8eb2796b7bb2acea08267df395ace1aaa5",
+    "source": "local",
+    "page": "https://www.ikea.com/us/en/p/strala-led-decorative-light-battery-operated-star-shaped-silver-color-60633269/"
+  },
+  {
+    "id": "noel-19",
+    "status": "PASS",
+    "sha256": "f9cc16a4c3b5ec08308ad1deaca8902bcfc05eda1b55cf6c56b583372ddd5eb7",
+    "source": "local",
+    "page": "https://www.ikea.com/us/en/p/strala-led-lighting-chain-battery-operated-star-00633234/"
+  },
+  {
+    "id": "noel-20",
+    "status": "PASS",
+    "sha256": "58bc81ef9cea51c4e7a238148d0e276837ab84923f87743663e49e60e462b520",
+    "source": "local",
+    "page": "https://www.ikea.com/us/en/p/vinterfint-serving-stand-3-tiers-red-00642648/"
+  },
+  {
+    "id": "noel-21",
+    "status": "PASS",
+    "sha256": "10f0938189397691fe2257d98e80e633583975cd7f02f8b239efd3c9da91a720",
+    "source": "local",
+    "page": "https://www.ikea.com/us/en/p/vinterfint-paper-napkin-santa-claus-pattern-green-90633828/"
+  },
+  {
+    "id": "noel-22",
+    "status": "PASS",
+    "sha256": "08f4e441251e4f3c6504877a3706a9e8d0e78d2d99f4710e11402b4c5a6e8f33",
+    "source": "local",
+    "page": "https://www.ikea.com/us/en/p/vinterfint-tablecloth-off-white-red-20636477/"
+  }
+]

@@ -1,0 +1,68 @@
+/* TheMuziHouse V3 — shared visual rules. Import LAST in src/main.tsx.
+   No routing, scrolling, stacking, product-image ratios or grid changes. */
+body { font-family: var(--font-family-body); font-size: var(--type-body); line-height: var(--leading-body); color: var(--text-main); background: var(--bg-page); }
+button, input, select, textarea { font-family: inherit; }
+
+/* Editorial hierarchy: scope to known headings; leave header and tab geometry alone. */
+.campaign-copy h1 { font-size: var(--type-display); line-height: var(--leading-display); letter-spacing: var(--tracking-heading); font-weight: var(--font-weight-medium); }
+.section-heading h2, .collection-intro h2, .shop-category-heading h2,
+.best-sellers-heading h2, .shop-look-heading h2, .recently-viewed-heading h2,
+.story-strip h2 { font-family: var(--font-family-body); font-size: var(--type-section); line-height: var(--leading-heading); font-weight: var(--font-weight-medium); letter-spacing: var(--tracking-heading); }
+.product-section-head h2, .checkout-panel h2, .cart-drawer-head h2, .quick-view-info h2 { font-size: var(--type-subheading); line-height: var(--leading-heading); }
+.eyebrow, .campaign-copy .eyebrow, .cart-drawer-eyebrow { font-size: var(--type-eyebrow); letter-spacing: var(--tracking-eyebrow); font-weight: var(--font-weight-semibold); line-height: 1.6; }
+.section-heading p, .collection-intro p, .shop-category-heading p,
+.best-sellers-heading p, .shop-look-heading p, .recently-viewed-heading p { font-size: var(--type-ui); line-height: var(--leading-body); color: var(--text-muted); }
+
+/* Shared section rhythm; no global margin reset or container-width override. */
+.shop-category-section, .best-sellers, .shop-look, .recently-viewed { margin-block: var(--section-space); }
+.shop-category-heading, .best-sellers-heading, .shop-look-heading, .recently-viewed-heading { margin-bottom: var(--section-heading-gap); }
+.product-body { gap: var(--space-8); }
+.product-title-link h3 { font-size: var(--type-product); line-height: var(--leading-ui); }
+.product-category, .badge-out { font-size: var(--type-caption); }
+.product-price { font-size: var(--type-price); line-height: var(--leading-heading); }
+.product-price, .detail-price, .quick-view-price, .cart-drawer-line-total, .cart-drawer-total strong, .live-search-price { font-variant-numeric: tabular-nums; }
+
+/* Primary and secondary controls, without overriding component widths or padding. */
+.btn, .btn-outline, .btn-modal-add, .btn-confirm-danger, .btn-confirm-cancel,
+.product-body .product-add-btn, .quick-view-add, .quick-view-fav,
+.cart-drawer-primary, .cart-drawer-outline, .shop-look-add, .system-retry, .system-browse {
+  min-height: var(--control-height);
+  border-radius: var(--radius-control);
+  font-size: var(--type-ui);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-ui);
+  /* Keep original transition lists, including product feedback animations. */
+}
+.btn:not(.product-add-btn), .btn-modal-add, .btn-confirm-danger, .cart-drawer-primary, .shop-look-add { background-color: var(--brand); border-color: var(--brand); color: var(--color-on-brand); }
+.btn-outline, .btn-confirm-cancel, .cart-drawer-outline, .system-retry, .system-browse, .product-body .product-add-btn { background-color: var(--bg-surface); border-color: var(--brand); color: var(--brand); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(.product-add-btn):hover:not(:disabled), .btn-modal-add:hover:not(:disabled), .btn-confirm-danger:hover:not(:disabled), .cart-drawer-primary:hover, .shop-look-add:hover:not(:disabled) { background-color: var(--brand-hover); border-color: var(--brand-hover); color: var(--color-on-brand); }
+  .btn-outline:hover:not(:disabled), .btn-confirm-cancel:hover:not(:disabled), .cart-drawer-outline:hover { background-color: var(--brand-soft); color: var(--brand); }
+  .product-body .product-add-btn:hover:not(:disabled), .system-retry:hover:not(:disabled), .system-browse:hover { background-color: var(--brand); color: var(--color-on-brand); }
+}
+/* Preserve add-success feedback, and keep disabled controls legible. */
+.product-body .product-add-btn.is-added, .quick-view-add.is-added { background-color: var(--brand); border-color: var(--brand); color: var(--color-on-brand); opacity: 1; }
+:is(.btn, .btn-outline, .btn-modal-add, .btn-confirm-danger, .btn-confirm-cancel, .shop-look-add, .cart-drawer-primary, .cart-drawer-outline, .system-retry, .product-body .product-add-btn, .quick-view-add, .quick-view-fav):disabled:not(.is-added) { background-color: var(--bg-neutral); border-color: var(--border); color: var(--color-disabled); cursor: not-allowed; opacity: 1; }
+
+/* Keep existing field sizes and scroll/focus handlers. Only adjust visual states. */
+.checkout-fields input, .checkout-fields textarea, .sort-box select { border-color: var(--border-control); border-radius: var(--radius-control); }
+.checkout-fields input::placeholder, .checkout-fields textarea::placeholder, .header-search input::placeholder { color: var(--text-muted); opacity: 1; }
+.checkout-fields :is(input, textarea)[aria-invalid="true"] { border-color: var(--color-error); }
+:focus-visible { outline-color: var(--focus-ring); }
+/* An explicit ring for major controls; do not alter focus behavior in JS. */
+:is(.btn, .btn-outline, .shop-look-add, .cart-drawer-primary, .cart-drawer-outline, .system-retry, .system-browse):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.live-search-panel { box-shadow: var(--shadow-popover); border-radius: var(--radius-panel); }
+.system-state, .checkout-panel { border-radius: var(--radius-panel); }
+.system-state--error { background-color: var(--color-error-bg); }
+.system-state--error .system-state-icon, .checkout-panel .checkout-error { color: var(--color-error); }
+.toast-notification.system-toast:not(.system-toast--warning) { border-left-color: var(--color-success); }
+.system-toast:not(.system-toast--warning) .toast-icon { color: var(--color-success); }
+.toast-notification.system-toast--warning { border-left-color: var(--color-warning); background-color: var(--color-warning-bg); }
+.system-toast--warning .toast-icon { color: var(--color-warning); }
+/* Seasonal accent only on existing Christmas section — not a site-wide redesign. */
+.christmas-feature .eyebrow { color: var(--color-pine); }
+.shop-look-copy h3 { font-size: var(--type-section); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); }
+@media (max-width: 760px) {
+  :root { --type-display: clamp(28px, 5vw, 36px); --type-section: clamp(24px, 4vw, 30px); }
+  .campaign-copy .eyebrow { font-size: var(--type-eyebrow); }
+}

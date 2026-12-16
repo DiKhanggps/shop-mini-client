@@ -3,7 +3,9 @@ export type Product = {
   name: string;
   price: number;
   image: string;
+  images?: string[];
   category: string;
+  categoryId?: number; // Returned by the API; legacy static examples have only category names.
   description?: string;
   stock: number;
 };

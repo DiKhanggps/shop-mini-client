@@ -27,12 +27,11 @@ export default function SearchBar({
 }: Props) {
   return (
     <div className="filter-toolbar">
-      <div className="category-pills" role="tablist" aria-label="Danh mục sản phẩm">
+      <div className="category-pills" role="group" aria-label="Danh mục sản phẩm">
         <button
           type="button"
           className={`pill-btn ${!showFavoritesOnly && category === "" ? "active" : ""}`}
           onClick={() => {
-            if (showFavoritesOnly) onToggleFavoritesOnly();
             onCategoryChange("");
           }}
         >
@@ -53,8 +52,7 @@ export default function SearchBar({
             type="button"
             className={`pill-btn ${!showFavoritesOnly && category === c ? "active" : ""}`}
             onClick={() => {
-              if (showFavoritesOnly) onToggleFavoritesOnly();
-              onCategoryChange(c);
+                onCategoryChange(c);
             }}
           >
             {c}

@@ -1,0 +1,240 @@
+{
+  "collectedOn": "2026-12-09",
+  "usage": "Reference imagery for this educational storefront prototype; images belong to MUJI. Review usage rights before commercial publication.",
+  "assets": [
+    {
+      "productId": 3,
+      "file": "/images/muji/product-3-1.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/cushion-rocking-chair-highback-type-ivory-muji-4550584273315",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/5/4550584273315_12_org.jpg"
+    },
+    {
+      "productId": 3,
+      "file": "/images/muji/product-3-2.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/cushion-rocking-chair-highback-type-ivory-muji-4550584273315",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/8/481807977_986738140332734_769832.jpg"
+    },
+    {
+      "productId": 3,
+      "file": "/images/muji/product-3-3.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/cushion-rocking-chair-highback-type-ivory-muji-4550584273315",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/8/481663984_986738136999401_251526.jpg"
+    },
+    {
+      "productId": 3,
+      "file": "/images/muji/product-3-4.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/cushion-rocking-chair-highback-type-ivory-muji-4550584273315",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/5/4550584273315_11_org.jpg"
+    },
+    {
+      "productId": 3,
+      "file": "/images/muji/product-3-5.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/cushion-rocking-chair-highback-type-ivory-muji-4550584273315",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/5/4550584273315_13_org.jpg"
+    },
+    {
+      "productId": 3,
+      "file": "/images/muji/product-3-6.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/cushion-rocking-chair-highback-type-ivory-muji-4550584273315",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/5/4550584273315_org.jpg"
+    },
+    {
+      "productId": 3,
+      "file": "/images/muji/product-3-7.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/cushion-rocking-chair-highback-type-ivory-muji-4550584273315",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/5/4550584273315_02_org.jpg"
+    },
+    {
+      "productId": 8,
+      "file": "/images/muji/product-8-1.png",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-360-degree-oscillating-circulator-fan-l-white-4550723239806",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/5/4550723239806.png"
+    },
+    {
+      "productId": 8,
+      "file": "/images/muji/product-8-2.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-360-degree-oscillating-circulator-fan-l-white-4550723239806",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/5/4550583870409_org_2.jpg"
+    },
+    {
+      "productId": 8,
+      "file": "/images/muji/product-8-3.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-360-degree-oscillating-circulator-fan-l-white-4550723239806",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/5/4550583870409_04_org_2.jpg"
+    },
+    {
+      "productId": 8,
+      "file": "/images/muji/product-8-4.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-360-degree-oscillating-circulator-fan-l-white-4550723239806",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/5/4550583870409_01_org_1.jpg"
+    },
+    {
+      "productId": 8,
+      "file": "/images/muji/product-8-5.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-360-degree-oscillating-circulator-fan-l-white-4550723239806",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/5/4550583870409_02_org_1.jpg"
+    },
+    {
+      "productId": 8,
+      "file": "/images/muji/product-8-6.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-360-degree-oscillating-circulator-fan-l-white-4550723239806",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/5/4550583870409_03_org_1.jpg"
+    },
+    {
+      "productId": 8,
+      "file": "/images/muji/product-8-7.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-360-degree-oscillating-circulator-fan-l-white-4550723239806",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/4/5/4550583870409_05_org_1.jpg"
+    },
+    {
+      "productId": 12,
+      "file": "/images/muji/product-12-1.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-dark-chocolate-coated-cashews-8935382704630",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/8/9/8935382704630_02_org.jpg"
+    },
+    {
+      "productId": 12,
+      "file": "/images/muji/product-12-2.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-dark-chocolate-coated-cashews-8935382704630",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/8/9/8935382704630_org.jpg"
+    },
+    {
+      "productId": 13,
+      "file": "/images/muji/product-13-1.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-tiramisu-choco-coated-cashews-8935382704647",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/8/9/8935382704647_02_org.jpg"
+    },
+    {
+      "productId": 13,
+      "file": "/images/muji/product-13-2.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-tiramisu-choco-coated-cashews-8935382704647",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/8/9/8935382704647_org.jpg"
+    },
+    {
+      "productId": 14,
+      "file": "/images/muji/product-14-1.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-yuzu-chocolate-coated-almonds-8935382704623",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/8/9/8935382704623_02_org.jpg"
+    },
+    {
+      "productId": 14,
+      "file": "/images/muji/product-14-2.jpg",
+      "sourcePage": "https://www.muji.com.vn/vn/product/muji-yuzu-chocolate-coated-almonds-8935382704623",
+      "sourceImage": "https://api.muji.com.vn/media/catalog/product/cache/2e9290695da361a7d6192a4c8c689807/8/9/8935382704623_org.jpg"
+    },
+    {
+      "productId": 6,
+      "file": "/images/muji/product-6-1.jpg",
+      "sourcePage": "https://www.muji.us/products/ultrasonic-aroma-diffuser",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/products/5055198210293_1260.jpg?v=1668802864"
+    },
+    {
+      "productId": 6,
+      "file": "/images/muji/product-6-2.jpg",
+      "sourcePage": "https://www.muji.us/products/ultrasonic-aroma-diffuser",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/products/5055198210293_03_1260.jpg?v=1668802864"
+    },
+    {
+      "productId": 6,
+      "file": "/images/muji/product-6-3.jpg",
+      "sourcePage": "https://www.muji.us/products/ultrasonic-aroma-diffuser",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/products/5055198210293_02_1260.jpg?v=1668802864"
+    },
+    {
+      "productId": 6,
+      "file": "/images/muji/product-6-5.jpg",
+      "sourcePage": "https://www.muji.us/products/ultrasonic-aroma-diffuser",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/products/5055198210293_08_1260.jpg?v=1765306567"
+    },
+    {
+      "productId": 6,
+      "file": "/images/muji/product-6-6.jpg",
+      "sourcePage": "https://www.muji.us/products/ultrasonic-aroma-diffuser",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/products/5055198210293_07_1260.jpg?v=1765306567"
+    },
+    {
+      "productId": 7,
+      "file": "/images/muji/product-7-1.jpg",
+      "sourcePage": "https://www.muji.us/products/ultrasonic-aroma-diffuser-12-oz-la1z0e6s",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/files/4548076045694_org.jpg?v=1788467206"
+    },
+    {
+      "productId": 7,
+      "file": "/images/muji/product-7-2.jpg",
+      "sourcePage": "https://www.muji.us/products/ultrasonic-aroma-diffuser-12-oz-la1z0e6s",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/files/4548076045694_10_org.jpg?v=1788467207"
+    },
+    {
+      "productId": 7,
+      "file": "/images/muji/product-7-3.jpg",
+      "sourcePage": "https://www.muji.us/products/ultrasonic-aroma-diffuser-12-oz-la1z0e6s",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/files/4548076045694_01_org.jpg?v=1788467207"
+    },
+    {
+      "productId": 7,
+      "file": "/images/muji/product-7-4.jpg",
+      "sourcePage": "https://www.muji.us/products/ultrasonic-aroma-diffuser-12-oz-la1z0e6s",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/files/4548076045694_02_org.jpg?v=1788467206"
+    },
+    {
+      "productId": 7,
+      "file": "/images/muji/product-7-5.jpg",
+      "sourcePage": "https://www.muji.us/products/ultrasonic-aroma-diffuser-12-oz-la1z0e6s",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/files/4548076045694_03_org.jpg?v=1788467207"
+    },
+    {
+      "productId": 7,
+      "file": "/images/muji/product-7-6.jpg",
+      "sourcePage": "https://www.muji.us/products/ultrasonic-aroma-diffuser-12-oz-la1z0e6s",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/files/4548076045694_04_org.jpg?v=1788467206"
+    },
+    {
+      "file": "/images/muji/banner-rocking.png",
+      "sourcePage": "https://www.muji.com.vn/vn",
+      "sourceImage": "https://api.muji.com.vn/media/mageplaza/bannerslider/banner/image/r/o/rocking_chair_-_desktop_1__1.png",
+      "usage": "Collected reference only; not displayed in the storefront."
+    },
+    {
+      "productId": 2,
+      "file": "/images/muji/product-2-studio-1.jpg",
+      "sourcePage": "https://www.muji.us/products/cotton-jersey-pillowcase-25aw",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/files/4550584931437_org.jpg?v=1753115412",
+      "collectedOn": "2026-12-10"
+    },
+    {
+      "productId": 2,
+      "file": "/images/muji/product-2-studio-2.jpg",
+      "sourcePage": "https://www.muji.us/products/cotton-jersey-pillowcase-25aw",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/files/4550584931437_02_org_d970bada-24cd-4c06-b6e9-34142c593cca.jpg?v=1753115548",
+      "collectedOn": "2026-12-10"
+    },
+    {
+      "productId": 9,
+      "file": "/images/muji/product-9-studio-1.jpg",
+      "sourcePage": "https://www.muji.us/products/beads-sofa-polyester-plain-weave-cover-23ss",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/products/4550512524984_org.jpg?v=1702599792",
+      "collectedOn": "2026-12-10"
+    },
+    {
+      "productId": 9,
+      "file": "/images/muji/product-9-studio-2.jpg",
+      "sourcePage": "https://www.muji.us/products/beads-sofa-polyester-plain-weave-cover-23ss",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0556/8066/3742/products/4550512524984_01_org.jpg?v=1702599792",
+      "collectedOn": "2026-12-10"
+    },
+    {
+      "productId": 4,
+      "file": "/images/muji/product-4-studio-1.webp",
+      "sourcePage": "https://www.central.co.th/en/muji-high-back-floor-chair-w72-x-l120-x-h82-cm-grmjt2512090237",
+      "sourceImage": "https://assets.central.co.th/file-assets/CDSPIM/web/Image/MJT5186/MUJI-HIGHBACKFLOORCHAIRW72XL120XH82CMBROWN-MJT51861711-1.webp",
+      "collectedOn": "2026-12-10"
+    },
+    {
+      "productId": 4,
+      "file": "/images/muji/product-4-studio-2.webp",
+      "sourcePage": "https://www.central.co.th/en/muji-high-back-floor-chair-w72-x-l120-x-h82-cm-grmjt2512090237",
+      "sourceImage": "https://assets.central.co.th/file-assets/CDSPIM/web/Image/MJT5186/MUJI-HIGHBACKFLOORCHAIRW72XL120XH82CMBROWN-MJT51861711-2.webp",
+      "collectedOn": "2026-12-10"
+    }
+  ]
+}
