@@ -1,8 +1,10 @@
+import { useFavorites } from "../account/hooks";
 import { useEffect, useRef, useState } from "react";
 import { installScrollReveal } from "../utils/scrollReveal";
 import { Link, useNavigate, useOutletContext, useSearchParams } from "react-router";
 
 import PromoBanner from "../components/PromoBanner";
+import BrandStory from "../components/BrandStory";
 import SearchBar from "../components/SearchBar";
 import ProductList from "../components/ProductList";
 import ShopByCategory from "../components/ShopByCategory";
@@ -50,7 +52,7 @@ export default function HomePage() {
   const sort: SortOrder | "" = urlSort === "price_asc" ? "asc" : urlSort === "price_desc" ? "desc" : "";
   const inStockOnly = searchParams.get("inStockOnly") === "true";
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
-  const [favorites, setFavorites] = useState<number[]>([]);
+  const { favorites, handleToggleFavorite } = useFavorites();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -94,13 +96,7 @@ export default function HomePage() {
     if (readPage(searchParams) > 1) updateFilters(() => {});
   };
 
-  const handleToggleFavorite = (productId: number) => {
-    setFavorites((prev) =>
-      prev.includes(productId)
-        ? prev.filter((id) => id !== productId)
-        : [...prev, productId]
-    );
-  };
+
 
 
   const christmasProducts = products.filter(p => p.image.startsWith("/images/christmas-2026/"));
@@ -274,7 +270,7 @@ export default function HomePage() {
 
       {!keyword && !hasCategoryFilter && !urlTag && !loading && !error && <RecentlyViewed products={products} favorites={favorites} onToggleFavorite={handleToggleFavorite} />}
 
-      <section className="story-strip"><img src="/images/muji/product-3-4.jpg" alt="Góc phòng khách với ghế gỗ và ánh sáng tự nhiên" loading="lazy"/><div><span className="eyebrow">SỐNG CHẬM CÙNG THEMUZIHOUSE</span><h2>Nhà là nơi ta được<br/><em>là chính mình.</em></h2><p>Không cần quá nhiều để thấy đủ đầy. Chỉ cần những món đồ bạn yêu, trong một không gian thuộc về bạn.</p><Link to="/about" className="btn-outline">Câu chuyện của chúng mình</Link></div></section>
+      <BrandStory />
       </div>
     </>
   );

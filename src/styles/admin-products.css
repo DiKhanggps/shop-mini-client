@@ -1,0 +1,61 @@
+.tmh-admin-products { --ap-red: #790b13; --ap-ink:#302c28; --ap-line:#e3dcd2; color:var(--ap-ink); padding-top:28px; padding-bottom:56px; }
+.tmh-admin-products * { box-sizing:border-box; }
+.tmh-ap-breadcrumb { font-size:.83rem; color:#6c645b; margin-bottom:24px; }
+.tmh-ap-breadcrumb a,.tmh-ap-heading a,.tmh-ap-product a { color:var(--ap-red); text-decoration:none; }
+.tmh-ap-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; border-bottom:1px solid var(--ap-line); padding-bottom:24px; margin-bottom:24px; }
+.tmh-ap-kicker { font-size:.72rem; letter-spacing:.15em; font-weight:700; color:var(--ap-red); margin:0 0 10px; }
+.tmh-ap-heading h1 { margin:0 0 8px; font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.18; }
+.tmh-ap-heading p:not(.tmh-ap-kicker) { margin:0; color:#6c645b; }
+.tmh-ap-editor,.tmh-ap-list { border:1px solid var(--ap-line); background:#fff; padding:clamp(14px,3vw,28px); margin-bottom:24px; min-width:0; border-radius:8px; }
+
+.tmh-ap-sectionhead { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+.tmh-ap-sectionhead h2 { margin:0; font-size:1.3rem; }
+.tmh-ap-editor fieldset { padding:0; margin:0; border:0; min-width:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.tmh-ap-wide { grid-column:1/-1; }
+.tmh-admin-products label { display:flex; flex-direction:column; gap:6px; font-size:.88rem; font-weight:600; min-width:0; }
+.tmh-admin-products input,.tmh-admin-products select,.tmh-admin-products textarea { width:100%; border:1px solid #cfc6bb; border-radius:4px; background:#fff; color:var(--ap-ink); padding:10px 12px; font:inherit; font-weight:400; min-height:42px; }
+.tmh-admin-products textarea { resize:vertical; }
+.tmh-admin-products button { cursor:pointer; font:inherit; font-size:.88rem; font-weight:600; min-height:38px; padding:9px 14px; border-radius:4px; white-space:nowrap; }
+.tmh-admin-products button:disabled { opacity:.5; cursor:not-allowed; }
+.tmh-admin-products :is(button,input,select,textarea,a):focus-visible { outline:2px solid var(--ap-red); outline-offset:2px; }
+.tmh-ap-primary { background:var(--ap-red); color:#fff; border:1px solid var(--ap-red); }
+.tmh-ap-secondary { background:#fff; color:var(--ap-ink); border:1px solid var(--ap-line); }
+.tmh-ap-delete { background:#fff; color:#a12632; border:1px solid #e6c6c8; }
+.tmh-ap-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.tmh-ap-editor > .tmh-ap-actions { margin-top:18px; }
+.tmh-ap-filters { display:grid; grid-template-columns: minmax(140px,2fr) repeat(3,minmax(115px,1fr)) auto; align-items:end; gap:12px; margin-bottom:20px; }
+.tmh-ap-tablewrap { overflow-x:auto; max-width:100%; }
+.tmh-ap-tablewrap table { border-collapse:collapse; width:100%; min-width:840px; font-size:.88rem; }
+.tmh-ap-tablewrap th,.tmh-ap-tablewrap td { padding:12px 8px; text-align:left; border-bottom:1px solid var(--ap-line); vertical-align:middle; }
+.tmh-ap-tablewrap th { background:#f5f2ed; font-size:.78rem; color:#6c645b; }
+.tmh-ap-product { display:flex; align-items:center; gap:10px; min-width:180px; }
+.tmh-ap-product img { width:52px; height:52px; object-fit:cover; background:#f5f2ed; border-radius:4px; flex-shrink:0; }
+.tmh-ap-number { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.tmh-ap-out { color:#a12632; font-weight:700; }
+.tmh-ap-pagination { display:flex; justify-content:center; align-items:center; gap:18px; margin-top:20px; }
+.tmh-ap-error,.tmh-ap-success { padding:12px 16px; margin:0 0 16px; border-left:3px solid; overflow-wrap:anywhere; }
+.tmh-ap-error { background:#fff0f0; color:#8f2030; }
+.tmh-ap-success { background:#edf3ee; color:#284638; }
+@media(max-width:900px) { .tmh-ap-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } .tmh-ap-editor fieldset { grid-template-columns:1fr; } }
+@media(max-width:420px) { .tmh-ap-filters { grid-template-columns:1fr; } .tmh-ap-pagination { gap:8px; } }
+
+.tmh-ap-active,.tmh-ap-inactive { display:inline-block; padding:4px 8px; border-radius:4px; font-size:.78rem; font-weight:600; white-space:nowrap; }
+.tmh-ap-active { background:#edf3ee; color:#284638; }
+.tmh-ap-inactive { background:#f3ede4; color:#70532d; }
+.tmh-ap-unlock { background:#fff; color:#284638; border:1px solid #b7c9bc; }
+
+/* Native modal: top layer, keyboard focus containment and independent scroll. */
+.tmh-ap-dialog { position:fixed; inset:0; margin:auto; padding:0; width:min(760px,calc(100% - 32px)); max-width:none; max-height:calc(100dvh - 32px); border:1px solid var(--ap-line); border-radius:12px; background:#fff; color:var(--ap-ink); overflow:hidden; box-shadow:0 24px 80px rgba(30,20,15,.22); }
+.tmh-ap-dialog::backdrop { background:rgba(28,22,20,.55); }
+.tmh-ap-dialog:not([open]) { display:none; }
+.tmh-ap-dialog .tmh-ap-editor { display:flex; flex-direction:column; border:0; margin:0; padding:0; max-height:calc(100dvh - 34px); border-radius:inherit; }
+.tmh-ap-modal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:20px 24px; border-bottom:1px solid var(--ap-line); flex-shrink:0; }
+.tmh-ap-modal-head h2 { font-size:clamp(1.2rem,3vw,1.6rem); margin:0 0 6px; }
+.tmh-ap-modal-head p:not(.tmh-ap-kicker) { color:#6c645b; font-size:.85rem; margin:0; }
+.tmh-admin-products .tmh-ap-close { color:var(--ap-ink); background:#fff; border:1px solid var(--ap-line); padding:0; width:40px; height:40px; font-size:1.5rem; line-height:1; flex-shrink:0; }
+.tmh-ap-modal-body { overflow-y:auto; overscroll-behavior:contain; min-height:0; padding:20px 24px; }
+.tmh-ap-modal-foot { display:flex; justify-content:flex-end; gap:10px; padding:16px 24px; border-top:1px solid var(--ap-line); flex-shrink:0; background:#fff; }
+.tmh-ap-dialog [aria-invalid="true"] { border-color:#b42335; background:#fff7f7; }
+.tmh-ap-dialog [aria-invalid="true"]:focus-visible { outline-color:#b42335; }
+.tmh-ap-field-error { color:#b42335; font-size:.8rem; font-weight:500; line-height:1.45; overflow-wrap:anywhere; }
+@media(max-width:620px) { .tmh-ap-dialog { width:calc(100% - 16px); max-height:calc(100dvh - 16px); } .tmh-ap-dialog .tmh-ap-editor { max-height:calc(100dvh - 18px); } .tmh-ap-modal-head,.tmh-ap-modal-body,.tmh-ap-modal-foot { padding:14px; } }

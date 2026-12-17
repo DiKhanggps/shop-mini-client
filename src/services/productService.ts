@@ -73,3 +73,49 @@ export async function getProductById(id: number, signal?: AbortSignal): Promise<
     throw error;
   }
 }
+
+// Lab 8: product mutations are protected by the server's admin middleware.
+export type ProductInput = {
+  name: string;
+  price: number;
+  stock: number;
+  categoryId: number;
+  image: string;
+  description: string;
+  images?: string[];
+};
+
+export function createProduct(input: ProductInput): Promise<Product> {
+  return apiRequest<Product>("/products", { method: "POST", body: input });
+}
+
+export function updateProduct(id: number, input: ProductInput): Promise<Product> {
+  return apiRequest<Product>(`/products/${id}`, { method: "PUT", body: input });
+}
+
+export function deleteProduct(id: number): Promise<void> {
+  return apiRequest<void>(`/products/${id}`, { method: "DELETE" });
+}
+
+// Admin catalog is deliberately separate from storefront queries.
+export type AdminProduct = Product & { isActive: boolean };
+export type AdminProductQuery = ProductQuery & { status?: "all" | "active" | "inactive" };
+export type AdminProductPage = Omit<ProductPage, "items"> & { items: AdminProduct[] };
+
+export async function getAdminProducts(query: AdminProductQuery = {}, signal?: AbortSignal): Promise<AdminProductPage> {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) {
+    if (value !== undefined && value !== "") params.set(key, Array.isArray(value) ? value.join(",") : String(value));
+  }
+  const result = await apiRequest<AdminProductPage>(`/products/admin?${params}`, { signal, cache: "no-store" });
+  if (!result || !Array.isArray(result.items) || result.items.some(p => typeof p.isActive !== "boolean") ||
+      result.page !== (query.page ?? 1) || !Number.isSafeInteger(result.total) || result.total < 0 ||
+      !Number.isSafeInteger(result.totalPages) || result.totalPages < 1) {
+    throw new ApiError("Dữ liệu quản trị sản phẩm không hợp lệ.", 200);
+  }
+  return result;
+}
+
+export function setProductActive(id: number, isActive: boolean): Promise<void> {
+  return apiRequest<void>(`/products/${id}/status`, { method: "PATCH", body: { isActive } });
+}

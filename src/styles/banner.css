@@ -1,211 +1,84 @@
-/* TheMuziHouse — Editorial split hero, aligned to the storefront container. */
-.campaign {
-  width: min(100%, var(--container-max));
-  margin-inline: auto;
-  padding: var(--space-24) var(--container-gutter-content) 0;
-}
-
-.campaign-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
-  min-height: clamp(400px, 34vw, 520px);
-  background: var(--campaign-living);
-  isolation: isolate;
-}
-
-.campaign-aroma { background: var(--campaign-aroma); }
-.campaign-food { background: var(--campaign-food); }
-
-.campaign-inner {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  padding: var(--space-40) clamp(24px, 3vw, 48px);
-}
-
-.campaign-copy { min-width: 0; width: 100%; }
-
-.campaign-copy .eyebrow {
-  margin-bottom: var(--space-24);
-  font-size: var(--font-size-11);
-  letter-spacing: .14em;
-  line-height: 1.65;
-}
-
-.campaign-copy h1 {
-  white-space: pre-line;
-  font-family: var(--font-family-body);
-  font-weight: var(--font-weight-medium);
-  font-size: clamp(30px, 3.05vw, 44px);
-  line-height: 1.25;
-  letter-spacing: -.045em;
-  color: var(--campaign-heading);
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-
-.campaign-copy p {
-  max-width: 36ch;
-  margin: var(--space-20) 0 var(--space-28);
-  font-size: var(--font-size-15);
-  line-height: 1.75;
-  color: var(--campaign-text);
-}
-
-.campaign-copy .campaign-cta {
-  min-height: 46px;
-  max-width: 100%;
-  padding: var(--space-12) var(--space-20);
-  gap: var(--space-16);
-  text-align: center;
-}
-
-.campaign-cta svg { flex: none; transition: transform 200ms ease; }
-@media (hover: hover) {
-  .campaign-cta:hover svg { transform: translateX(3px); }
-}
-
-/* Independent photo column: no overlay or gradient obscures the product. */
-.campaign-photo {
-  position: relative;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.campaign-photo img {
-  position: absolute;
-  inset: 0;
+/* V4.2 — full-width retail carousel. Artwork is shown without cropping. */
+.tmh-showcase {
+  --showcase-red: var(--brand, #790b13);
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 65%;
+  margin: 0 auto;
+  background: #f6f4f0;
+  color: var(--text-main, #302c28);
 }
-
-.campaign-aroma .campaign-photo img { object-position: center 60%; }
-.campaign-food .campaign-photo img { object-position: center 50%; }
-
-/* Compact controls outside the image, using the same horizontal alignment. */
-.campaign-toolbar {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: var(--space-16);
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-surface);
-}
-
-.campaign-tabs {
-  display: flex;
-  align-items: stretch;
-  min-width: 0;
-  flex: 1;
-  gap: var(--space-16);
-}
-
-.campaign-tabs button {
+.tmh-showcase-stage {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--space-10);
-  padding: var(--space-14) var(--space-10);
-  min-height: 54px;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text-muted);
-  text-align: left;
-  font-size: var(--font-size-13);
-  line-height: 1.4;
+  height: min(calc((100vw - 112px) * .61), 660px);
+  min-height: 0;
+  padding-inline: 56px;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  background: #f6f4f0;
 }
-
-.campaign-tab-number {
-  font-size: var(--font-size-11);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+.tmh-showcase-slide {
+  width: 100%; height: 100%; min-width: 0;
+  overflow: hidden;
+  animation: tmh-showcase-enter .45s ease-out both;
 }
-
-.campaign-tabs button.selected {
-  color: var(--brand);
-  font-weight: var(--font-weight-semibold);
+.tmh-showcase-art { display: grid; place-items: center; background: #f6f4f0; }
+.tmh-showcase-visual { width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; }
+.tmh-showcase-visual img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.tmh-showcase-fallback { display: grid; place-content: center; height: 100%; padding: 16px; text-align: center; background: #eeeae4; color: #625950; }
+.tmh-showcase-editorial { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); background: var(--campaign-living, #eae8e3); }
+.tmh-showcase-editorial .tmh-showcase-visual img { object-fit: cover; object-position: center 60%; }
+.tmh-showcase-aroma { background: var(--campaign-aroma, #e7e5de); }
+.tmh-showcase-food { background: var(--campaign-food, #efebe2); }
+.tmh-showcase-christmas { background: #284638; color: #faf6ec; }
+.tmh-showcase-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(12px, 1.5vw, 24px); padding: clamp(20px, 4vw, 80px); }
+.tmh-showcase-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .12em; }
+.tmh-showcase-christmas .tmh-showcase-eyebrow { color: #e8d5a6; }
+.tmh-showcase-copy h2 { font-family: var(--font-family-body, sans-serif); font-size: clamp(26px, 3.1vw, 52px); line-height: 1.17; letter-spacing: -.035em; font-weight: 600; white-space: pre-line; }
+.tmh-showcase-copy p { font-size: clamp(13px, 1.1vw, 17px); line-height: 1.65; max-width: 38ch; }
+.tmh-showcase-cta { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 44px; padding: 10px 20px; background: var(--showcase-red); color: #fff; font-weight: 600; font-size: 14px; }
+.tmh-showcase-cta:hover { background: var(--brand-hover, #59070d); color: #fff; }
+.tmh-showcase-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #ddd7d0; border-radius: 50%; background: #fff; color: #302c28; padding: 0; }
+.tmh-showcase-prev { left: 6px; }
+.tmh-showcase-next { right: 6px; }
+.tmh-showcase-arrow:hover, .tmh-showcase-play:hover { border-color: var(--showcase-red); color: var(--showcase-red); background: #faf6ec; }
+.tmh-showcase-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px 20px; align-items: center; min-height: 62px; padding: 6px clamp(16px, 3vw, 56px); border-bottom: 1px solid var(--border, #e8ded3); background: #fff; }
+.tmh-showcase-caption { min-width: 0; display: grid; gap: 2px; line-height: 1.4; }
+.tmh-showcase-label { font-size: 14px; font-weight: 600; color: var(--showcase-red); }
+.tmh-showcase-note { font-size: 11px; color: #655f59; }
+.tmh-showcase-dots { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; }
+.tmh-showcase-dots button { width: 28px; height: 44px; border: 0; padding: 0; background: transparent; display: grid; place-items: center; }
+.tmh-showcase-dots .tmh-showcase-mobile-arrow { display: none; }
+.tmh-showcase-dots span { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #8d837b; background: #fff; transition: background .2s, border-color .2s; }
+.tmh-showcase-dots button[aria-pressed="true"] span { background: var(--showcase-red); border-color: var(--showcase-red); width: 12px; height: 12px; }
+.tmh-showcase-dots button:hover span { border-color: var(--showcase-red); }
+.tmh-showcase-actions { min-width: 0; display: flex; gap: 12px; justify-content: flex-end; align-items: center; }
+.tmh-showcase-link { font-size: 13px; color: var(--showcase-red); text-decoration: underline; text-underline-offset: 3px; }
+.tmh-showcase-link-mobile { display: none; }
+.tmh-showcase-count { white-space: nowrap; font-size: 12px; color: #625950; font-variant-numeric: tabular-nums; }
+.tmh-showcase-play { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; border: 1px solid #ddd7d0; border-radius: 50%; background: #fff; color: var(--showcase-red); padding: 0; }
+.tmh-showcase button:focus-visible, .tmh-showcase a:focus-visible { outline: 2px solid var(--showcase-red); outline-offset: 2px; }
+.tmh-showcase-christmas .tmh-showcase-cta:focus-visible { outline-color: #fff; }
+@keyframes tmh-showcase-enter { from { opacity: .45; } to { opacity: 1; } }
+@media (max-width: 1000px) {
+  .tmh-showcase-controls { grid-template-columns: minmax(0, 1fr) auto; }
+  .tmh-showcase-caption { grid-column: 1 / -1; }
+  .tmh-showcase-dots { justify-content: flex-start; }
 }
-.campaign-tabs button.selected .campaign-tab-number { color: var(--brand); }
-.campaign-tabs button::after {
-  content: "";
-  position: absolute;
-  inset-inline: var(--space-10);
-  bottom: 0;
-  height: 2px;
-  background: var(--brand);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 200ms ease;
-}
-.campaign-tabs button.selected::after { transform: scaleX(1); }
-
-.campaign-counter {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-4) 0;
-  color: var(--brand);
-  font-size: var(--font-size-13);
-}
-.campaign-count {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  margin-right: var(--space-8);
-}
-.campaign-count span { color: var(--text-muted); }
-.campaign-arrow, .campaign-autoplay {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid transparent;
-  color: var(--brand);
-  background: transparent;
-}
-.campaign-autoplay { border-left-color: var(--border); }
-@media (hover: hover) {
-  .campaign-tabs button:hover { color: var(--brand); }
-  .campaign-arrow:hover, .campaign-autoplay:hover { background: var(--surface-cream); }
-}
-.campaign-toolbar button:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: -3px;
-}
-
-.campaign-photo img, .campaign-copy { animation: campaign-editorial-enter 450ms ease-out both; }
-@keyframes campaign-editorial-enter { from { opacity: 0; } to { opacity: 1; } }
-
-@media (max-width: 1100px) {
-  .campaign { padding-inline: var(--space-30); }
-  .campaign-stage { grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
-  .campaign-tabs { gap: var(--space-6); }
-  .campaign-tabs button { padding-inline: var(--space-8); }
-}
-
 @media (max-width: 760px) {
-  .campaign { padding: var(--space-16) var(--space-20) 0; }
-  .campaign-stage { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .campaign-inner { padding: var(--space-28) var(--space-24); min-height: 265px; }
-  .campaign-copy .eyebrow { margin-bottom: var(--space-12); font-size: var(--font-size-10); }
-  .campaign-copy h1 { font-size: clamp(28px, 5vw, 36px); }
-  .campaign-copy p { margin: var(--space-12) 0 var(--space-20); font-size: var(--font-size-14); }
-  .campaign-photo { aspect-ratio: 4 / 3; }
-  .campaign-toolbar { flex-direction: column; gap: 0; }
-  .campaign-tabs { gap: 0; }
-  .campaign-tabs button { flex: 1; justify-content: center; text-align: center; padding: var(--space-8) var(--space-4); min-height: 48px; font-size: var(--font-size-12); }
-  .campaign-tab-number { display: none; }
-  .campaign-counter { justify-content: flex-end; border-top: 1px solid var(--border); }
+  .tmh-showcase-stage { height: 61vw; padding-inline: 0; }
+  .tmh-showcase-editorial { grid-template-columns: minmax(0, 1fr); }
+  .tmh-showcase-copy { display: none; }
+  .tmh-showcase-editorial .tmh-showcase-visual img { object-fit: cover; }
+  .tmh-showcase-arrow { display: none; }
+  .tmh-showcase-controls { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 12px; gap: 4px 8px; }
+  .tmh-showcase-caption { grid-column: 1 / -1; }
+  .tmh-showcase-dots { grid-column: 1 / -1; justify-content: center; }
+  .tmh-showcase-dots button { width: clamp(22px, 7vw, 30px); }
+  .tmh-showcase-dots .tmh-showcase-mobile-arrow { display: grid; flex: 0 0 44px; width: 44px; color: var(--showcase-red); }
+  .tmh-showcase-actions { grid-column: 1 / -1; justify-content: space-between; min-height: 44px; }
+  .tmh-showcase-actions .tmh-showcase-count { margin-left: auto; }
+  .tmh-showcase-link-mobile { display: inline; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .campaign-photo img, .campaign-copy { animation: none; }
-  .campaign-cta svg, .campaign-tabs button::after { transition: none; }
-  .campaign-cta:hover svg { transform: none; }
+  .tmh-showcase-slide { animation: none; }
+  .tmh-showcase button, .tmh-showcase-dots span { transition: none; }
 }

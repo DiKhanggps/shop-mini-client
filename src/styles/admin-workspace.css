@@ -1,0 +1,8 @@
+.tmh-admin-workspace{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start;padding-top:24px;padding-bottom:40px;color:#302c28}
+.tmh-admin-sidebar{border:1px solid #e3dcd2;background:#faf7f1;border-radius:8px;padding:20px 14px;min-width:0}
+.tmh-admin-sidebar p{font-size:.67rem;letter-spacing:.1em;color:#790b13;font-weight:700;margin:0 0 8px}
+.tmh-admin-sidebar h2{font-size:1.3rem;margin:0 0 16px}
+.tmh-admin-sidebar nav{display:grid;gap:6px}.tmh-admin-sidebar a{padding:12px 10px;border-radius:4px;text-decoration:none;color:#302c28;font-size:.9rem;overflow-wrap:anywhere}
+.tmh-admin-sidebar a.active{background:#efe0dc;color:#790b13;font-weight:700}.tmh-admin-sidebar a:hover{background:#f0e7de}
+.tmh-admin-content{min-width:0}.tmh-admin-content>.container{width:100%;max-width:none;margin:0;padding-left:0;padding-right:0;padding-top:0}
+@media(max-width:1000px){.tmh-admin-workspace{grid-template-columns:1fr;gap:16px}.tmh-admin-sidebar nav{display:flex;flex-wrap:wrap}.tmh-admin-sidebar h2{margin-bottom:8px}}

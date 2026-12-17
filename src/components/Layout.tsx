@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router";
 import Header from "./Header";
 import CartDrawer from "./CartDrawer";
@@ -12,7 +12,8 @@ import "../styles/system-state.css";
 
 export default function Layout() {
   const { toastMessage, toastKind, clearToast } = useCart();
-  const { key, hash, pathname } = useLocation();
+  const { key, hash, pathname, state } = useLocation();
+  const previousPath = useRef<string | null>(null);
   const [catalogData, setCatalog] = useState<Omit<CategoryState, "retry">>({ categories: [], loading: true, error: "" });
   const [attempt, setAttempt] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -39,6 +40,9 @@ export default function Layout() {
 
   useLayoutEffect(() => {
     closeDrawer();
+    const samePath = previousPath.current === pathname;
+    previousPath.current = pathname;
+    if (!hash && samePath && state?.preserveCatalogScroll === true) return;
     if (!hash) {
       // A new page opens at the top before the browser paints it.
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -70,7 +74,7 @@ export default function Layout() {
     });
     observer.observe(main, { childList: true, subtree: true });
     return () => observer.disconnect();
-  }, [key, hash, closeDrawer]);
+  }, [key, hash, pathname, state, closeDrawer]);
 
   return (
     <>

@@ -82,7 +82,7 @@ export default function ProductCard({ product, isFavorite = false, onToggleFavor
   const cartItem = items.find((item) => item.id === product.id);
   const currentStock = product.stock;
   const outOfStock = currentStock <= 0;
-  const atLimit = (cartItem?.qty ?? 0) >= currentStock;
+  const atLimit = (cartItem?.qty ?? 0) >= Math.min(currentStock, 99);
 
   useEffect(() => () => {
     if (timer.current !== null) clearTimeout(timer.current);

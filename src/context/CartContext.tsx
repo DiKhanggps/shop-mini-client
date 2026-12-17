@@ -4,7 +4,7 @@ import type { Product } from "../data/products";
 import { getProductById } from "../services/productService";
 import { ApiError } from "../services/api";
 import { createOrder, validateCustomer, rememberOrderId } from "../services/orderService";
-import type { CustomerDetails, OrderRequest, OrderReceipt } from "../services/orderService";
+import type { CustomerDetails, OrderRequest, OrderReceipt, PaymentMethod } from "../services/orderService";
 
 export type CartItem = {
   id: number;
@@ -36,7 +36,7 @@ type CartContextValue = {
   checkoutError: string;
   receipt: OrderReceipt | null;
   dismissReceipt: () => void;
-  submitOrder: (details: CustomerDetails, selectedIds: readonly number[]) => Promise<OrderReceipt | null>;
+  submitOrder: (details: CustomerDetails, selectedIds: readonly number[], paymentMethod?: PaymentMethod) => Promise<OrderReceipt | null>;
 };
 
 export const CartContext = createContext<CartContextValue | null>(null);
@@ -226,7 +226,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const existing = new Set(itemsRef.current.map(item => item.id));
     setSelectedIds([...new Set(ids)].filter(id => existing.has(id)));
   };
-  const submitOrder = async (details: CustomerDetails, ids: readonly number[]): Promise<OrderReceipt | null> => {
+  const submitOrder = async (details: CustomerDetails, ids: readonly number[], paymentMethod: PaymentMethod = "cod"): Promise<OrderReceipt | null> => {
     let confirmed: OrderReceipt | null = null;
     await run(async () => {
       setCheckoutError("");
@@ -260,7 +260,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           if (!lines.length || lines.some(item => item.stock <= 0 || item.qty > item.stock || item.qty > 99)) {
             throw new Error("Giỏ hàng trống, có sản phẩm không khả dụng hoặc số lượng không hợp lệ (tối đa 99 mỗi sản phẩm).");
           }
-          request = { ...customer, checkoutKey: crypto.randomUUID(), items: lines.map(item => ({
+          request = { ...customer, paymentMethod, checkoutKey: crypto.randomUUID(), items: lines.map(item => ({
             productId: item.id, quantity: item.qty, expectedUnitPrice: item.price
           })) };
           // Keep an identical request in this browser tab until its result is known.
@@ -284,7 +284,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         pendingRef.current = null;
         setCheckoutPending(null);
         try { sessionStorage.removeItem(PENDING_KEY); } catch { /* Same key remains safe to replay. */ }
-        notify(`Đặt hàng #${result.id} thành công!`);
+        notify((result.paymentMethod === "momo" || result.paymentMethod === "momo_qr") && result.paymentStatus !== "paid" ? `Đã tạo đơn #${result.id}. Vui lòng hoàn tất thanh toán MoMo.` : `Đặt hàng #${result.id} thành công!`);
         return true;
       } catch (error) {
         const rawMessage = error instanceof Error ? error.message : "Không thể xác nhận đơn hàng.";

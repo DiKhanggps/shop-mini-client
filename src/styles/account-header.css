@@ -1,0 +1,145 @@
+/* TheMuziHouse V4.1 — Japanese minimalism. Only storefront header styles. */
+.announcement.announcement--utility {
+  position: relative; z-index: 51;
+  background: #fff; color: var(--brand); border-bottom: 1px solid var(--border);
+}
+.announcement--utility .announcement-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  min-height: 44px; gap: 8px 24px; padding-block: 0;
+  font-size: 13px; letter-spacing: normal;
+}
+.tmh-utility-actions { display: flex; align-items: center; gap: 20px; flex: none; }
+.announcement--utility .tmh-about-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 13px; }
+.announcement--utility .tmh-about-link:hover { text-decoration: underline; color: var(--brand-hover); }
+.announcement--utility a:focus-visible, .announcement--utility button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+
+.header.header--muzi {
+  background: var(--brand, #790b13); color: #fff; border-bottom: 0;
+}
+.header.header--muzi .header-inner,
+.header.header--muzi.header--compact .header-inner {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(240px, 1fr) 44px;
+  grid-template-areas: "logo nav search cart";
+  /* Wide viewports give the navigation enough room for all six categories. */
+  grid-template-columns: auto max-content minmax(240px, 1fr) 44px;
+  min-height: 88px; padding-block: 16px; gap: 16px clamp(14px, 1.5vw, 24px);
+  transition: none; align-items: center;
+}
+.header.header--muzi .logo { grid-area: logo; color: #fff; font-size: 26px; letter-spacing: -.8px; }
+.header.header--muzi .logo small { color: #f0dace; font-size: 9px; letter-spacing: 1.3px; }
+.header.header--muzi .retail-nav {
+  grid-area: nav; gap: clamp(12px, 1vw, 17px); margin: 0; border: 0;
+  justify-content: flex-start; scrollbar-color: #ffffff80 transparent;
+}
+.header.header--muzi .retail-nav > a { color: #fff; min-height: 44px; font-size: 14px; font-weight: 600; padding-inline: 2px; }
+.header.header--muzi .retail-nav > a:hover,
+.header.header--muzi .retail-nav > a.active { color: #fff; }
+.header.header--muzi .retail-nav > a:hover::after,
+.header.header--muzi .retail-nav > a.active::after { background: #fff; }
+.header.header--muzi .retail-nav > a:focus-visible { outline-offset: -3px; }
+.header.header--muzi .live-search { grid-area: search; width: 100%; max-width: none; min-width: 0; justify-self: stretch; }
+.header.header--muzi .header-search { background: #fff; color: var(--text-muted); border: 1px solid #fff; height: 46px; padding-inline: 12px; }
+.header.header--muzi .header-search input { font-size: 15px; color: var(--text-main); }
+.header.header--muzi .header-search button { border-left: 1px solid var(--border); padding-inline: 12px 0; }
+.header.header--muzi .header-search:focus-within { box-shadow: 0 0 0 3px #ffffff66; }
+.header.header--muzi .live-search-panel { width: min(max(100%, 340px), calc(100vw - 40px)); color: var(--text-main); max-height: min(460px, max(120px, calc(100dvh - 190px))); }
+.header.header--muzi button.cart-btn { grid-area: cart; color: #fff; background: transparent; border: 0; }
+.header.header--muzi button.cart-btn:hover { color: #fff; background: #ffffff20; }
+.header.header--muzi .cart-badge { color: var(--brand); background: #fff; }
+.header.header--muzi a:focus-visible, .header.header--muzi button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.header.header--muzi .live-search-panel button:focus-visible, .header.header--muzi .header-search button:focus-visible { outline-color: var(--brand); outline-offset: -2px; }
+.announcement.announcement--christmas.announcement--collection { background: var(--cream); color: var(--brand); border-bottom: 1px solid var(--border); }
+.announcement--collection .announcement-inner { justify-content: center; min-height: 36px; padding-block: 3px; }
+.announcement--collection .season-announcement-link { color: var(--brand); font-size: 13px; }
+.announcement--collection .season-announcement-link:focus-visible { outline-color: var(--brand); }
+
+.tmh-account { position: relative; flex: none; color: var(--brand); }
+.tmh-account-guest { display: flex; align-items: center; gap: 4px; }
+.tmh-account-login, .tmh-account-register, .tmh-account-trigger, .tmh-account-loading {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 10px; border: 1px solid transparent;
+  border-radius: var(--radius-sm, 3px); background: transparent; color: var(--brand);
+  white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 1.3;
+}
+.tmh-account-login:hover, .tmh-account-trigger:hover, .tmh-account-trigger[aria-expanded="true"] { background: var(--brand-soft); }
+.tmh-account-register { color: var(--bg-surface); background: var(--brand); border-color: var(--brand); }
+.tmh-account-register:hover { color: var(--bg-surface); background: var(--brand-hover); border-color: var(--brand-hover); }
+.tmh-account-loading { width: 44px; opacity: .65; }
+.tmh-account-trigger { display: none; }
+.tmh-account--signed .tmh-account-trigger { display: inline-flex; }
+.tmh-account-trigger svg { flex: none; }
+.tmh-account-panel {
+  position: absolute; z-index: 5; top: calc(100% + 8px); right: 0;
+  width: min(256px, calc(100vw - 68px)); padding: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm, 3px);
+  background: var(--bg-surface); box-shadow: 0 12px 36px #302c281a;
+  color: var(--text-main);
+}
+.tmh-account-panel[hidden] { display: none; }
+.tmh-account:not(.tmh-account--signed) .tmh-account-panel { display: none; }
+.tmh-account-profile { display: grid; gap: 3px; padding: 12px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.tmh-account-profile strong { font-size: 15px; overflow-wrap: anywhere; }
+.tmh-account-profile > span { color: var(--text-muted); font-size: 12px; }
+.tmh-account-profile .tmh-account-eyebrow { color: var(--brand); font-size: 10px; font-weight: 600; letter-spacing: .12em; }
+.tmh-account-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px; border: 0; background: transparent; border-radius: 3px; padding: 8px 12px; text-align: left; color: var(--text-main); font-size: 14px; }
+.tmh-account-item:hover { background: var(--bg-subtle); color: var(--brand); }
+.tmh-account-logout { color: var(--brand); }
+
+
+/* Text links instead of competing primary buttons in the utility bar. */
+.announcement--utility .tmh-account-guest { gap: 0; }
+.announcement--utility .tmh-account-login,
+.announcement--utility .tmh-account-register,
+.announcement--utility .tmh-account-trigger { color: var(--brand); background: transparent; border: 0; text-decoration: none; padding-inline: 10px; }
+.announcement--utility .tmh-account-register { position: relative; }
+.announcement--utility .tmh-account-register::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: var(--border); }
+.announcement--utility .tmh-account-login:hover,
+.announcement--utility .tmh-account-register:hover,
+.announcement--utility .tmh-account-trigger:hover { color: var(--brand-hover); background: var(--brand-soft); }
+.announcement--utility .tmh-account-panel { z-index: 7; top: 100%; max-height: min(480px, calc(100dvh - 65px)); overflow-y: auto; }
+.announcement--utility .tmh-account-panel .tmh-account-item { text-decoration: none; white-space: normal; }
+.announcement--utility .tmh-account-panel .tmh-account-item:hover { color: var(--brand); }
+
+@media (max-width: 1359px) {
+  .header.header--muzi .header-inner,
+  .header.header--muzi.header--compact .header-inner {
+    grid-template-columns: auto minmax(0, 1fr) 44px;
+    grid-template-areas: "logo search cart" "nav nav nav";
+    min-height: 0; padding-block: 12px 0; gap: 10px 24px;
+  }
+  .header.header--muzi .live-search { max-width: 600px; justify-self: end; }
+  .header.header--muzi .retail-nav { border-top: 1px solid #ffffff30; gap: clamp(20px, 3vw, 40px); justify-content: safe center; }
+}
+@media (max-width: 760px) {
+  .announcement--utility .announcement-inner { font-size: 12px; gap: 8px; }
+  .tmh-utility-actions { gap: 6px; }
+  .announcement--utility .tmh-about-link { font-size: 12px; }
+  .announcement--utility .tmh-account-guest { display: none; }
+  .announcement--utility .tmh-account-trigger { display: inline-flex; min-width: 44px; padding: 0 8px; }
+  .announcement--utility .tmh-account:not(.tmh-account--signed) .tmh-account-panel:not([hidden]) { display: block; }
+  .header.header--muzi .retail-nav { justify-content: flex-start; gap: 24px; }
+}
+@media (max-width: 600px) {
+  .announcement--utility .announcement-inner { flex-wrap: nowrap; justify-content: space-between; }
+  .announcement--utility .season-tagline { line-height: 1.3; }
+  .announcement--utility .tmh-about-link { max-width: 108px; line-height: 1.3; white-space: normal; }
+  .announcement--utility .tmh-account-trigger-label, .announcement--utility .tmh-account-chevron { display: none; }
+  .header.header--muzi .header-inner,
+  .header.header--muzi.header--compact .header-inner {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-areas: "logo cart" "search search" "nav nav";
+    padding-block: 10px 0; gap: 10px 12px;
+  }
+  .header.header--muzi .logo { font-size: 23px; }
+  .header.header--muzi .live-search { max-width: none; justify-self: stretch; }
+  .header.header--muzi .live-search-panel { width: 100%; }
+  .header.header--muzi .header-search input { font-size: 16px; }
+  .header.header--muzi .retail-nav > a { font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .header.header--muzi .logo { font-size: 21px; }
+  .header.header--muzi .logo small { font-size: 8px; }
+}
+html:has(.header--muzi):not(:has(.live-search:focus-within, .cart-drawer[open])) {
+  scroll-padding-top: var(--tmh-sticky-offset, 142px);
+}

@@ -1,0 +1,40 @@
+/* Scoped order history and progress – TheMuziHouse V3. */
+.my-orders { padding-block: 32px 64px; color: var(--text-main, #302c28); }
+.my-orders-breadcrumb { display:flex; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--text-muted,#6c645b); margin-bottom:32px; }
+.my-orders-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:28px; }
+.my-orders-heading h1 { font-size:clamp(28px,4vw,40px); font-weight:500; margin:0 0 10px; line-height:1.2; }
+.my-orders-heading p { margin:0; color:var(--text-muted,#6c645b); }
+.my-orders-heading .my-orders-eyebrow { font-size:11px; letter-spacing:.13em; color:var(--brand,#790b13); font-weight:600; margin-bottom:12px; }
+.my-orders-refresh,.my-orders-detail { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:8px 15px; border:1px solid var(--border,#e8ded3); border-radius:4px; color:var(--brand,#790b13); background:var(--bg-page,#fff); font:inherit; font-size:13px; text-decoration:none; cursor:pointer; box-sizing:border-box; }
+.my-orders-refresh:disabled { opacity:.5; cursor:wait; }
+.my-orders-refresh:hover:not(:disabled),.my-orders-detail:hover { border-color:var(--brand,#790b13); }
+.my-orders-refresh:focus-visible,.my-orders-detail:focus-visible { outline:2px solid var(--brand,#790b13); outline-offset:3px; }
+.my-orders-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 0; border-block:1px solid var(--border,#e8ded3); font-size:14px; margin-bottom:12px; }
+.my-orders-toolbar label { display:flex; align-items:center; gap:10px; }
+.my-orders-toolbar select { max-width:100%; padding:8px; border:1px solid var(--border,#e8ded3); border-radius:4px; background:var(--bg-page,#fff); color:inherit; font:inherit; }
+.my-orders-list { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+.my-orders-row { display:grid; grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) auto; align-items:center; gap:18px; padding:20px; border:1px solid var(--border,#e8ded3); border-radius:4px; background:var(--bg-page,#fff); font-size:14px; }
+.my-orders-row > div { min-width:0; overflow-wrap:anywhere; }
+.my-orders-row small { display:block; font-size:12px; color:var(--text-muted,#6c645b); margin-bottom:8px; }
+.my-orders-id,.my-orders-total { color:var(--brand,#790b13); font-weight:600; }
+.my-order-status { display:inline-block; padding:5px 9px; font-size:12px; border-radius:4px; background:#efede9; color:#4f463e; }
+.my-order-status--pending { background:#faf0d9; color:#75500d; }
+.my-order-status--confirmed,.my-order-status--shipping { background:#e9eef6; color:#284a76; }
+.my-order-status--done { background:#edf3ee; color:#284638; }
+.my-order-status--cancelled,.my-order-cancelled { color:#9c2634; background:#fae9e9; }
+.my-orders-return { display:inline-block; color:var(--brand,#790b13); margin-top:28px; font-size:14px; }
+.my-orders-loading { padding:24px 0; }
+.my-order-progress { padding:20px clamp(14px,3vw,28px); border:1px solid var(--border,#e8ded3); border-radius:4px; margin-bottom:24px; }
+.my-order-progress h2 { font-size:19px; font-weight:500; margin:0 0 20px; }
+.my-order-progress ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; margin:0; padding:0; gap:4px; }
+.my-order-progress li { text-align:center; position:relative; display:grid; justify-items:center; align-content:start; gap:8px; color:var(--text-muted,#6c645b); font-size:12px; }
+.my-order-progress li:not(:last-child)::after { content:""; position:absolute; left:50%; right:calc(-50% - 4px); top:15px; height:2px; background:#d8d4cd; z-index:0; }
+.my-order-progress li.is-complete::after { background:#284638; }
+.my-order-progress li span { position:relative; z-index:1; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#f2f0ec; border:1px solid #d8d4cd; box-sizing:border-box; }
+.my-order-progress li.is-current span,.my-order-progress li.is-complete span { color:#fff; background:#284638; border-color:#284638; }
+.my-order-progress li.is-current strong { color:#284638; }
+.my-order-progress li strong { font-weight:500; overflow-wrap:anywhere; }
+.my-order-progress p { margin:16px 0 0; font-size:12px; color:var(--text-muted,#6c645b); }
+.my-order-progress p.my-order-cancelled { margin:0; padding:12px; color:#9c2634; }
+@media(max-width:900px) { .my-orders-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; } .my-orders-detail { grid-column:1/-1; justify-self:start; } }
+@media(max-width:480px) { .my-orders { padding-block:20px 36px; } .my-orders-row { padding:14px; gap:14px; } .my-order-progress li { font-size:11px; } }

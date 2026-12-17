@@ -1,0 +1,11 @@
+/* Keep the additional navigation link from squeezing the search field. */
+.header.header--muzi .retail-nav > .studio-entry { white-space: nowrap; }
+@media (min-width:1360px) and (max-width:1599px) {
+  .header.header--muzi .header-inner, .header.header--muzi.header--compact .header-inner {
+    grid-template-columns:auto minmax(0,1fr) 44px;
+    grid-template-areas:"logo search cart" "nav nav nav";
+    min-height:0; padding-block:12px 0; gap:10px 24px;
+  }
+  .header.header--muzi .retail-nav { border-top:1px solid #ffffff30; justify-content:safe center; gap:clamp(20px,3vw,40px); }
+  .header.header--muzi .live-search { max-width:600px; justify-self:end; }
+}

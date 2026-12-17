@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog,initialDesign,parseDesign,constrain,footprint,overlaps,makeItem,MAX_ITEMS,groups,normalizeSearch,elevation} from '../src/studio/design.ts';
+const room=initialDesign();
+const item=(kind,overrides={})=>({id:'a',kind,x:0,z:0,angle:0,color:'#ababab',...overrides});
+test('50 distinct furniture models',()=>{assert.equal(catalog.length,50);assert.equal(new Set(catalog.map(x=>x.kind)).size,50);});
+test('initial design and saved JSON round trip',()=>assert.deepEqual(parseDesign(JSON.parse(JSON.stringify(room))),room));
+test('sample ids are unique',()=>assert.equal(new Set(room.items.map(x=>x.id)).size,room.items.length));
+test('position is clamped at wall boundary',()=>{const i=constrain(item('sofa',{x:100,z:-100}),room);const f=footprint(i);assert.ok(i.x+f.x<=room.width/2);assert.ok(i.z-f.z>=-room.depth/2);});
+test('rotated footprint swaps width and depth',()=>{const a=footprint(item('sofa')),b=footprint(item('sofa',{angle:90}));assert.ok(Math.abs(a.x-b.z)<1e-8);assert.ok(Math.abs(a.z-b.x)<1e-8);});
+test('normalizes angle',()=>assert.equal(constrain(item('chair',{angle:-45}),room).angle,315));
+test('overlap detects colocated solids',()=>assert.equal(overlaps(item('chair'),item('chair',{id:'b'})),true));
+test('overlap excludes rug',()=>assert.equal(overlaps(item('chair'),item('rug',{id:'b'})),false));
+test('separated furniture does not overlap',()=>assert.equal(overlaps(item('chair'),item('chair',{id:'b',x:2})),false));
+test('new item has fresh id and is in bounds',()=>{const i=makeItem('bed',room);assert.ok(!room.items.some(x=>x.id===i.id));assert.deepEqual(constrain(i,room),i);});
+test('invalid dimensions rejected',()=>assert.throws(()=>parseDesign({...room,width:-1}))); 
+test('invalid material rejected',()=>assert.throws(()=>parseDesign({...room,floor:'unknown'})));
+test('invalid model rejected',()=>assert.throws(()=>parseDesign({...room,items:[item('unknown')]})));
+test('duplicate ids rejected',()=>assert.throws(()=>parseDesign({...room,items:[item('chair'),item('sofa')]})));
+test('over-limit item count rejected',()=>assert.throws(()=>parseDesign({...room,items:Array.from({length:MAX_ITEMS+1},(_,i)=>item('chair',{id:String(i)}))})));
+test('invalid color rejected',()=>assert.throws(()=>parseDesign({...room,wall:'url(foo)'})));
+test('import clamps coordinates',()=>{const next=parseDesign({...room,items:[item('chair',{x:15,z:15})]});assert.ok(next.items[0].x<room.width/2&&next.items[0].z<room.depth/2);});
+
+test('seven categories and expected counts',()=>{assert.equal(groups.length,8);assert.deepEqual(Object.fromEntries(groups.slice(1).map(g=>[g,catalog.filter(c=>c.group===g).length])),{'Phòng khách':10,'Trang trí':6,'Chiếu sáng':5,'Phòng ngủ':8,'Phòng làm việc':8,'Phòng bếp và ăn':8,'Phòng tắm':5});});
+test('search ignores Vietnamese accents',()=>{assert.equal(normalizeSearch('Đèn đứng'),'den dung');});
+test('all 50 items survive JSON import',()=>{const items=catalog.map(c=>makeItem(c.kind,room));assert.equal(parseDesign({...room,items}).items.length,50);});
+test('100 item capacity',()=>{const items=Array.from({length:100},(_,i)=>item('chair',{id:String(i)}));assert.equal(parseDesign({...room,items}).items.length,100);});
+test('wall mount and ceiling elevation',()=>{const i=constrain(item('painting',{angle:90,z:2}),room);assert.equal(i.angle,0);assert.ok(i.z<-2);assert.equal(elevation('pendant',3),3-.65);});

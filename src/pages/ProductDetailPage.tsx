@@ -1,3 +1,6 @@
+import { useFavorites } from "../account/hooks";
+import { limitQuantity, normalizeImages } from "../utils/productExperience";
+import "../styles/product-experience.css";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import ProductGallery from "../components/ProductGallery";
@@ -15,6 +18,7 @@ export default function ProductDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { add, items, busy } = useCart();
+  const { favorites, handleToggleFavorite } = useFavorites();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
@@ -88,79 +92,32 @@ export default function ProductDetailPage() {
   const cartItem = items.find(item => item.id === product.id);
   const stock = product.stock;
   const price = product.price;
-  const remaining = Math.max(0, stock - (cartItem?.qty ?? 0));
-  const outOfStock = stock <= 0;
-  const selectedQty = Math.min(qty, Math.max(1, remaining));
-  const cannotAdd = busy || remaining === 0;
+  const {remaining,selected:selectedQty}=limitQuantity(qty,stock,cartItem?.qty??0);
+  const outOfStock=stock<=0;
+  const cannotAdd=busy||remaining===0;
+  const isFavorite=favorites.includes(product.id);
 
   return (
-    <div className="container">
-      <div className="category-breadcrumb">
-        <Link to="/" className="back-link">
-          ← Trang chủ
-        </Link>
-        <span> / </span>
-        <Link
-          to={`/category/${encodeURIComponent(product.category)}`}
-          className="back-link"
-        >
-          {product.category}
-        </Link>
-      </div>
-
-      <div className="detail">
-        <ProductGallery key={product.id} images={product.images?.length ? product.images : [product.image]} name={product.name} />
-
-        <div className="detail-info">
-          <Link
-            to={`/category/${encodeURIComponent(product.category)}`}
-            className="detail-category-link"
-          >
-            Danh mục: {product.category}
-          </Link>
-
+    <div className="container px-detail">
+      <nav className="px-crumb" aria-label="Đường dẫn">
+        <Link to="/">Trang chủ</Link><span>/</span><Link to="/catalog">Sản phẩm</Link><span>/</span><Link to={`/category/${encodeURIComponent(product.category)}`}>{product.category}</Link>
+      </nav>
+      <div className="detail px-detail-grid">
+        <ProductGallery key={product.id} images={normalizeImages(product.images??[],product.image)} name={product.name}/>
+        <div className="detail-info px-detail-info">
+          <Link to={`/category/${encodeURIComponent(product.category)}`} className="detail-category-link">{product.category}</Link>
           <h1>{product.name}</h1>
-          <p className="detail-price">{formatPrice(price)}</p>
-          <p className="detail-desc">
-            {product.description ||
-              "Sản phẩm thiết kế tối giản theo phong cách Nhật Bản, bền bỉ và tiện dụng cho không gian sống hằng ngày."}
-          </p>
-          <p className="detail-stock">
-            Tình trạng:{" "}
-            <strong>{outOfStock ? "Hết hàng" : "Còn hàng"}</strong>
-          </p>
-
-          <div className="detail-actions">
-            <input
-              type="number"
-              aria-label="Số lượng sản phẩm"
-              min={1}
-              max={Math.max(1, remaining)}
-              value={selectedQty}
-              disabled={cannotAdd}
-              onChange={(e) => {
-                const val = Math.max(1, Math.min(remaining, Math.trunc(Number(e.target.value)) || 1));
-                setQty(val);
-              }}
-            />
-            <button
-              type="button"
-              className="btn-outline"
-              disabled={cannotAdd}
-              onClick={() => void add(product, selectedQty)}
-            >
-              {outOfStock ? "Hết hàng" : remaining === 0 ? "Đã đạt giới hạn" : busy ? "Đang kiểm tra..." : "+ Thêm vào giỏ"}
-            </button>
-            <button
-              type="button"
-              className="btn"
-              disabled={cannotAdd}
-              onClick={async () => {
-                if (await add(product, selectedQty)) navigate("/cart");
-              }}
-            >
-              Mua ngay
-            </button>
+          <div className="px-price-stock"><p className="detail-price">{formatPrice(price)}</p><span className={"px-stock "+(outOfStock?"px-stock-out":"")}>{outOfStock?"Hết hàng":"Còn hàng"}</span></div>
+          {product.description&&<p className="detail-desc">{product.description}</p>}
+          <div className="px-buy">
+            <div className="px-qty-row"><div><label htmlFor="px-quantity">Số lượng</label><div className="px-qty"><button type="button" disabled={cannotAdd||selectedQty<=1} aria-label="Giảm số lượng" onClick={()=>setQty(selectedQty-1)}>−</button><input id="px-quantity" type="number" min={1} max={Math.max(1,remaining)} value={selectedQty} disabled={cannotAdd} onChange={e=>setQty(limitQuantity(Number(e.target.value),stock,cartItem?.qty??0).selected)}/><button type="button" disabled={cannotAdd||selectedQty>=remaining} aria-label="Tăng số lượng" onClick={()=>setQty(selectedQty+1)}>+</button></div></div>
+              <button type="button" className="px-wish" aria-pressed={isFavorite} aria-label={isFavorite?"Bỏ yêu thích":"Thêm yêu thích"} onClick={()=>handleToggleFavorite(product.id)}><span aria-hidden="true">{isFavorite?"♥":"♡"}</span> {isFavorite?"Đã lưu":"Yêu thích"}</button></div>
+            <div className="px-buy-buttons"><button type="button" className="btn px-buy-now" disabled={cannotAdd} onClick={async()=>{if(await add(product,selectedQty))navigate("/cart");}}>{outOfStock?"Hết hàng":remaining===0?"Đã đạt giới hạn":busy?"Đang kiểm tra…":"Mua ngay"}</button><button type="button" className="btn-outline" disabled={cannotAdd} onClick={()=>void add(product,selectedQty)}>Thêm vào giỏ hàng</button></div>
+            <p className="px-buy-note">Giá và tình trạng sản phẩm được kiểm tra lại khi thêm vào giỏ.</p>
+          </div>
+          <div className="px-detail-disclosures">
+            <details open><summary>Thông tin sản phẩm</summary><dl><div><dt>Tên sản phẩm</dt><dd>{product.name}</dd></div><div><dt>Danh mục</dt><dd>{product.category}</dd></div><div><dt>Mã sản phẩm</dt><dd>#{product.id}</dd></div></dl></details>
+            <details><summary>Thanh toán và đơn hàng</summary><p>Kiểm tra thông tin giao hàng và phương thức thanh toán tại trang thanh toán.</p><Link to="/account/orders">Theo dõi đơn hàng →</Link></details>
           </div>
         </div>
       </div>
@@ -178,7 +135,7 @@ export default function ProductDetailPage() {
           </div>
           <div className="related-grid">
             {relatedProducts.map((item) => (
-              <ProductCard key={item.id} product={item} />
+              <ProductCard key={item.id} product={item} isFavorite={favorites.includes(item.id)} onToggleFavorite={handleToggleFavorite} />
             ))}
           </div>
         </section>

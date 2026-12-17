@@ -9,6 +9,54 @@ export const api = axios.create({
   headers: { Accept: "application/json" },
 });
 
+// Shared key used by AuthContext in the next step.
+export const TOKEN_KEY = "shopmini-token";
+export const SESSION_EXPIRED_EVENT = "shopmini:session-expired";
+
+function isOurApi(baseURL?: string, url?: string): boolean {
+  const path = url ?? "";
+  return !!API_BASE_URL && baseURL === API_BASE_URL &&
+    path.startsWith("/") && !path.startsWith("//") && !path.includes("\\");
+}
+
+function isPublicAuth(url?: string): boolean {
+  const path = (url ?? "").split(/[?#]/, 1)[0].replace(/\/+$/, "");
+  return path === "/auth/login" || path === "/auth/register";
+}
+
+// Attach the JWT only to requests addressed to our configured API.
+api.interceptors.request.use((config) => {
+  if (!isOurApi(config.baseURL, config.url) || isPublicAuth(config.url)) {
+    return config;
+  }
+  let token: string | null = null;
+  try { token = localStorage.getItem(TOKEN_KEY); } catch { /* Storage unavailable. */ }
+  if (token) config.headers.set("Authorization", `Bearer ${token}`);
+  return config;
+});
+
+// Only invalidate the session that actually sent the rejected token.
+// A 401 from login, an anonymous request or a previous session is not a logout.
+api.interceptors.response.use(
+  (response) => response,
+  (error: unknown) => {
+    if (axios.isAxiosError(error) && error.response?.status === 401) {
+      const config = error.config;
+      if (config && isOurApi(config.baseURL, config.url) && !isPublicAuth(config.url)) {
+        const sent = config.headers.get("Authorization");
+        try {
+          const current = localStorage.getItem(TOKEN_KEY);
+          if (current && sent === `Bearer ${current}`) {
+            localStorage.removeItem(TOKEN_KEY);
+            window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+          }
+        } catch { /* Storage may be unavailable; preserve the original error. */ }
+      }
+    }
+    return Promise.reject(error);
+  },
+);
+
 // Preserve the error contract used by productService and CartContext.
 export class ApiError extends Error {
   readonly status: number;
@@ -26,6 +74,7 @@ type ApiOptions = {
   headers?: HeadersInit;
   signal?: AbortSignal | null;
   cache?: RequestCache;
+  timeout?: number;
 };
 
 function responseMessage(data: unknown, fallback: string): string {
@@ -63,7 +112,7 @@ export async function apiRequest<T>(path: string, options: ApiOptions = {}): Pro
   }
   if (!API_BASE_URL) throw new ApiError("Thiếu VITE_API_URL trong file .env của Client.", 0);
 
-  const { body, method, signal, cache, headers: customHeaders } = options;
+  const { body, method, signal, cache, timeout, headers: customHeaders } = options;
   const headers = new Headers(customHeaders);
   headers.set("Accept", "application/json");
   if (body !== undefined) headers.set("Content-Type", "application/json");
@@ -81,6 +130,7 @@ export async function apiRequest<T>(path: string, options: ApiOptions = {}): Pro
       data: body === undefined ? undefined : JSON.stringify(body),
       headers: requestHeaders,
       signal: signal ?? undefined,
+      ...(timeout ? { timeout } : {}),
       // Keep parsing explicit so a proxy HTML fallback cannot look like valid data.
       responseType: "text",
       transformResponse: [(value: unknown) => value],
