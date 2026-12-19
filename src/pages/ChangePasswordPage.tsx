@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
-import { ApiError, getErrorMessage, TOKEN_KEY } from "../services/api";
+import { ApiError, getErrorMessage, readToken } from "../services/api";
 import { changePassword } from "../services/authService";
 import { validatePasswordDraft } from "../utils/passwordValidation";
 import type { PasswordDraft } from "../utils/passwordValidation";
@@ -40,13 +40,13 @@ export default function ChangePasswordPage({ embedded = false }: { embedded?: bo
       document.getElementById(`change-${firstError.key}`)?.focus();
       return;
     }
-    const token = localStorage.getItem(TOKEN_KEY);
+    const token = readToken();
     pending.current = true;
     setBusy(true);
     try {
       await changePassword(draft.currentPassword, draft.newPassword);
       // Không đăng xuất một phiên mới được tạo trong lúc request đang xử lý.
-      if (token && localStorage.getItem(TOKEN_KEY) === token) {
+      if (token && readToken() === token) {
         logout();
         navigate("/login", { replace: true, state: { passwordChanged: true } });
       }

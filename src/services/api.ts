@@ -13,6 +13,24 @@ export const api = axios.create({
 export const TOKEN_KEY = "shopmini-token";
 export const SESSION_EXPIRED_EVENT = "shopmini:session-expired";
 
+export function readToken(): string | null {
+  try {
+    return sessionStorage.getItem(TOKEN_KEY) ?? localStorage.getItem(TOKEN_KEY);
+  } catch { return null; }
+}
+
+export function saveToken(token: string, remember: boolean) {
+  const target = remember ? localStorage : sessionStorage;
+  const other = remember ? sessionStorage : localStorage;
+  other.removeItem(TOKEN_KEY);
+  target.setItem(TOKEN_KEY, token);
+}
+
+export function clearToken() {
+  if (sessionStorage.getItem(TOKEN_KEY) !== null) sessionStorage.removeItem(TOKEN_KEY);
+  else localStorage.removeItem(TOKEN_KEY);
+}
+
 function isOurApi(baseURL?: string, url?: string): boolean {
   const path = url ?? "";
   return !!API_BASE_URL && baseURL === API_BASE_URL &&
@@ -30,7 +48,7 @@ api.interceptors.request.use((config) => {
     return config;
   }
   let token: string | null = null;
-  try { token = localStorage.getItem(TOKEN_KEY); } catch { /* Storage unavailable. */ }
+  try { token = readToken(); } catch { /* Storage unavailable. */ }
   if (token) config.headers.set("Authorization", `Bearer ${token}`);
   return config;
 });
@@ -45,9 +63,9 @@ api.interceptors.response.use(
       if (config && isOurApi(config.baseURL, config.url) && !isPublicAuth(config.url)) {
         const sent = config.headers.get("Authorization");
         try {
-          const current = localStorage.getItem(TOKEN_KEY);
+          const current = readToken();
           if (current && sent === `Bearer ${current}`) {
-            localStorage.removeItem(TOKEN_KEY);
+            clearToken();
             window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
           }
         } catch { /* Storage may be unavailable; preserve the original error. */ }

@@ -1,0 +1,21 @@
+.header.header--muzi .header-search button.vs-camera{display:grid;place-items:center;border:0;padding:0 6px;cursor:pointer;background:transparent;color:#790b13}
+.vs-dialog{box-sizing:border-box;background:white;color:#302c28;border:none;border-radius:10px;margin:auto;width:min(850px,94vw);max-height:88dvh;overflow:auto;padding:clamp(16px,3vw,32px)}
+.vs-dialog::backdrop{background:#241c17a8}
+.vs-heading,.vs-select{display:flex;align-items:center;gap:16px}
+.vs-heading{justify-content:space-between;margin-bottom:18px}
+.vs-heading h2{font-size:clamp(20px,3vw,26px);margin:0;font-weight:550}
+.vs-heading button{font-size:28px;width:40px;height:40px;background:transparent;border:0;cursor:pointer}
+.vs-select{background:#f8f5ef;padding:20px;justify-content:center;text-align:center;flex-wrap:wrap}
+.vs-select img{width:112px;height:112px;object-fit:contain}
+.vs-select label{display:inline-block;position:relative;background:#790b13;color:white;padding:11px 22px;border-radius:4px;cursor:pointer;overflow:hidden}
+.vs-select label:focus-within{outline:3px solid #a68a7f;outline-offset:3px}
+.vs-select input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.vs-select small{display:block;color:#625950;margin-top:8px}
+.vs-dialog p{margin:20px 0 14px;font-size:15px}
+.vs-dialog p:empty{margin:0}
+.vs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px}
+.vs-grid a{display:flex;flex-direction:column;gap:6px;font-size:14px;color:inherit;text-decoration:none}
+.vs-grid img{width:100%;aspect-ratio:1;object-fit:contain;background:#f8f7f4}
+.vs-grid strong{color:#790b13;margin-top:auto}
+.vs-grid a:hover span{text-decoration:underline}
+@media(max-width:650px){.vs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,3 +1,4 @@
+import VisualSearch from "./VisualSearch";
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { useNavigate } from "react-router";
@@ -124,6 +125,7 @@ export default function LiveSearch({ initialQuery }: { initialQuery: string }) {
       <input ref={input} type="search" role="combobox" autoComplete="off" placeholder="Bạn đang tìm kiếm gì?" aria-label="Tìm kiếm sản phẩm" aria-autocomplete="list" aria-expanded={expanded} aria-controls={expanded ? listId : undefined} aria-activedescendant={expanded && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined} value={query}
         onFocus={reveal} onClick={reveal} onKeyDown={handleKey}
         onChange={event => { const next = event.target.value; setQuery(next); if (next.trim() !== keyword || !open) setResult(null); setActive(-1); setOpen(true); }} />
+      <VisualSearch />
       <button type="submit" aria-label="Tìm sản phẩm">Tìm</button>
     </form>
     {expanded && <div className="live-search-panel" ref={panel}>

@@ -1,0 +1,57 @@
+.muzi-access{--wine:#790b13;--ink:#292621;--muted:#68635e;width:min(1040px,92%);margin:clamp(22px,3vw,46px) auto 58px;color:var(--ink);line-height:1.5}
+.muzi-access .ma-back{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-size:14px;margin-bottom:18px;text-decoration:none}
+.muzi-access .ma-back span{font-size:20px}
+.muzi-access .ma-back:hover{color:var(--wine)}
+.muzi-access .ma-layout{display:grid;grid-template-columns:47% 53%;background:#fff;border:1px solid #e7e1d9;border-radius:12px;overflow:hidden}
+.muzi-access .ma-photo{position:relative;isolation:isolate;display:flex;align-items:end;background:#534638;color:white;padding:clamp(24px,3.5vw,46px)}
+.muzi-access .ma-photo img,.muzi-access .ma-photo:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.muzi-access .ma-photo:after{content:"";background:linear-gradient(0deg,#170f09e8,transparent 48%);z-index:-1}
+.muzi-access .ma-photo strong{font:600 clamp(25px,2.5vw,34px)/1.2 Georgia,serif;letter-spacing:-.035em}
+.muzi-access .ma-photo p{margin:8px 0 0;color:white;font-size:15px}
+.muzi-access .ma-body{min-width:0;padding:clamp(40px,5vw,72px) clamp(32px,5vw,68px);align-self:center}
+.muzi-access.is-signup .ma-body{padding-block:36px}
+.muzi-access h1{font:600 clamp(30px,3vw,36px)/1.25 var(--font-family-body,sans-serif);letter-spacing:-.035em;margin:0}
+.muzi-access .ma-intro{color:var(--muted);font-size:15px;margin:9px 0 28px}
+.muzi-access.is-signup .ma-intro{margin-bottom:20px}
+.muzi-access fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:20px}
+.muzi-access.is-signup fieldset{gap:14px}
+.muzi-access label{display:block;font-size:14px;font-weight:550;margin-bottom:6px}
+.muzi-access .ma-control{position:relative}
+.muzi-access input{display:block;border:1px solid #bdb7af;background:white;color:var(--ink);border-radius:6px;font:inherit;font-size:16px;width:100%;height:48px;box-sizing:border-box;padding:0 14px}
+.muzi-access input[name*=assword]{padding-right:50px}
+.muzi-access input::placeholder{color:#807b75;font-size:14px}
+.muzi-access input:focus{outline:0;border-color:var(--wine);box-shadow:0 0 0 3px #790b1314}
+.muzi-access button{font:inherit;cursor:pointer;border:0}
+.muzi-access .ma-eye{position:absolute;right:2px;top:2px;width:44px;height:44px;background:none;color:#68615a;display:grid;place-items:center;padding:0}
+.muzi-access .ma-eye:hover{color:var(--wine)}
+.muzi-access :is(button,a):focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.muzi-access #ma-rules{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:7px}
+.muzi-access #ma-rules b{font-weight:500}
+.muzi-access .met,.muzi-access small{color:#256144}
+.muzi-access small,.muzi-access .ma-error{display:block;font-size:13px;margin:5px 0 0}
+.muzi-access .ma-error,.muzi-access .ma-message{color:#971925}
+.muzi-access input[aria-invalid=true]{border-color:#971925}
+.muzi-access .ma-message{padding:11px 14px;border-radius:5px;background:#fcf1f1;font-size:14px;overflow-wrap:anywhere;margin:0}
+.muzi-access .ma-body>.ma-message{margin-bottom:16px}
+.muzi-access .ma-success{background:#edf6ed;color:#224a36}
+.muzi-access .ma-submit{display:block;width:100%;min-height:50px;font-weight:600;border-radius:6px;background:var(--wine);color:white;margin-top:6px}
+.muzi-access .ma-submit:hover{background:#5e0810}
+.muzi-access button:disabled{opacity:.65;cursor:wait}
+.muzi-access .ma-switch{color:var(--muted);font-size:14px;text-align:center;margin:23px 0 0}
+.muzi-access .ma-switch a{display:inline-block;color:var(--wine);text-underline-offset:4px;text-decoration:underline;font-weight:600;margin-left:3px}
+@media(max-width:760px){
+ .muzi-access{width:min(94%,500px);margin-block:12px 32px}
+ .muzi-access .ma-layout{grid-template-columns:minmax(0,1fr)}
+ .muzi-access .ma-back{margin-bottom:10px}
+ .muzi-access .ma-photo{height:110px;box-sizing:border-box;padding:18px 22px}
+ .muzi-access .ma-photo:after{background:linear-gradient(90deg,#140d07bc,transparent)}
+ .muzi-access .ma-photo p{display:none}
+ .muzi-access .ma-body,.muzi-access.is-signup .ma-body{padding:24px clamp(16px,5vw,28px)}
+ .muzi-access .ma-intro{font-size:14px;margin-bottom:20px}
+ .muzi-access h1{font-size:27px}
+}
+
+.muzi-access .ma-remember{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin:-4px 0;font-weight:400;line-height:22px;width:fit-content}
+.muzi-access .ma-remember input{appearance:auto;accent-color:var(--wine);width:17px;height:17px;flex:none;margin:2px 0 0;padding:0;cursor:pointer}
+.muzi-access .ma-remember input:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.muzi-access .ma-remember small{display:block;font-size:13px;color:#655e58}

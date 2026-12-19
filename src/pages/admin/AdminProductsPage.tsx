@@ -14,6 +14,24 @@ import { validateProductDraft, getGalleryImages, type Draft } from "../../utils/
 const EMPTY: Draft = { name: "", price: "", stock: "0", categoryId: "", image: "", description: "", gallery: "" };
 const PAGE_SIZE = 12;
 
+const paths = {
+  edit: "M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z",
+  lock: "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3",
+  unlock: "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0M12 14v3",
+  image: "M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M15 8h1v1h-1z",
+  plus: "M12 4v16M4 12h16",
+  refresh: "M20 10a8 8 0 1 0-1 7M20 4v6h-6",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"
+};
+function Icon({name}:{name:keyof typeof paths}) {
+  return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>;
+}
+function Thumbnail({src}:{src?: string | null}) {
+  const [failed,setFailed] = useState(false);
+  return src && !failed ? <img loading="lazy" src={src} alt="" onError={()=>setFailed(true)}/> :
+    <span className="ap-missing" role="img" aria-label="Thiếu ảnh" title="Thiếu ảnh"><Icon name="image"/></span>;
+}
+
 export default function AdminProductsPage() {
   const { user } = useAuth();
   return user?.role === "admin" ? <ProductManager key={user.id} /> : null;
@@ -130,22 +148,38 @@ function ProductManager() {
     if (lock.current) return;
     setDraft({ ...EMPTY }); setEditingId(null); resetFeedback(); setError(""); setMessage(""); setEditorOpen(true);
   }
-  async function toggleStatus(p: AdminProduct) {
-    const next = !p.isActive;
-    if (lock.current || !window.confirm(next
-      ? `Mở khóa sản phẩm #${p.id} – ${p.name}? Sản phẩm sẽ được bán lại.`
-      : `Tạm khóa sản phẩm #${p.id} – ${p.name}? Sản phẩm sẽ ẩn khỏi cửa hàng nhưng dữ liệu và đơn hàng cũ được giữ nguyên.`)) return;
+  const confirmRef = useRef<HTMLDialogElement>(null);
+  const [action,setAction] = useState<AdminProduct | null>(null);
+  function ask(product:AdminProduct) {
+    if (lock.current) return;
+    setAction(product);
+    confirmRef.current?.showModal();
+  }
+  const verb = action?.isActive ? "Tạm khóa" : "Mở khóa";
+  async function confirmAction() {
+    if (!action || lock.current) return;
+    const product = action;
     lock.current = true; setBusy(true); setError(""); setMessage("");
     try {
-      await setProductActive(p.id, next);
-      setMessage(`${next ? "Đã mở khóa" : "Đã tạm khóa"} sản phẩm #${p.id}.`);
-      refresh();
+      await setProductActive(product.id, !product.isActive);
+      setMessage(`Đã ${verb.toLowerCase()} sản phẩm #${product.id}.`);
+      setResult(null); refresh();
     } catch (err) { setError(getErrorMessage(err)); }
-    finally { lock.current = false; setBusy(false); }
+    finally { lock.current = false; setBusy(false); confirmRef.current?.close(); }
   }
   return <main className="container tmh-admin-products">
-    <nav className="tmh-ap-breadcrumb" aria-label="Đường dẫn"><Link to="/">Trang chủ</Link> / <span>Quản trị sản phẩm</span></nav>
-    <header className="tmh-ap-heading"><div><p className="tmh-ap-kicker">THEMUZIHOUSE / ADMIN</p><h1>Quản trị sản phẩm</h1><p>Quản lý danh mục, giá bán, hình ảnh và tồn kho.</p></div><div className="tmh-ap-actions"><button type="button" className="tmh-ap-primary" disabled={busy} onClick={startAdd}>+ Thêm sản phẩm</button><Link to="/">Xem cửa hàng ↗</Link></div></header>
+    <header className="tmh-ap-heading">
+      <div><h1>Quản lý sản phẩm</h1><p>Giá bán, tồn kho và trạng thái hiển thị tại cửa hàng</p></div>
+      <button type="button" className="tmh-ap-primary" disabled={busy} onClick={startAdd}><Icon name="plus"/>Thêm sản phẩm</button>
+    </header>
+    <dialog className="tmh-ap-dialog ap-confirm" ref={confirmRef} aria-labelledby="ap-question" aria-describedby="ap-detail" onCancel={e=>{if(lock.current)e.preventDefault()}}>
+      <h2 id="ap-question">{verb} sản phẩm #{action?.id}?</h2>
+      <div id="ap-detail"><strong>{action?.name}</strong>
+        <p>{action?.isActive ? "Sản phẩm sẽ được ẩn khỏi cửa hàng. Bạn có thể mở khóa lại sau." : "Sản phẩm sẽ hiển thị lại tại cửa hàng."}</p>
+      </div>
+      <div className="tmh-ap-actions"><button type="button" className="tmh-ap-secondary" disabled={busy} onClick={()=>confirmRef.current?.close()}>Hủy</button>
+      <button type="button" className="tmh-ap-primary" disabled={busy} onClick={confirmAction}>{busy?"Đang xử lý…":verb}</button></div>
+    </dialog>
     {message && <p className="tmh-ap-success" role="status">{message}</p>}
     {error && <p className="tmh-ap-error" role="alert">{error}</p>}
     <dialog ref={dialogRef} className="tmh-ap-dialog" aria-labelledby="tmh-ap-dialog-title" onCancel={e => { e.preventDefault(); closeEditor(); }}>
@@ -172,16 +206,39 @@ function ProductManager() {
       </form>}
     </dialog>
     <section className="tmh-ap-list" aria-label="Danh sách sản phẩm">
-      <div className="tmh-ap-sectionhead"><h2>Danh sách sản phẩm {result ? `(${result.total})` : ""}</h2><button className="tmh-ap-secondary" type="button" onClick={refresh} disabled={busy}>↻ Cập nhật</button></div>
+      <div className="tmh-ap-sectionhead">
+        <h2>Danh sách sản phẩm {result && <span>{result.total}</span>}</h2>
+        <div className="tmh-ap-actions">
+          {(keyword || query.keyword || query.categoryId || query.status!=="all" || query.sort!=="newest") &&
+            <button type="button" className="ap-reset" onClick={()=>{setKeyword(""); changeQuery({page:1, keyword:undefined, categoryId:undefined,status:"all",sort:"newest"})}}>Đặt lại</button>}
+          <button className="ap-icon" title="Tải lại danh sách" aria-label="Tải lại danh sách" type="button" onClick={()=>{setResult(null);refresh()}} disabled={busy}><Icon name="refresh"/></button>
+        </div>
+      </div>
       <form className="tmh-ap-filters" onSubmit={e => { e.preventDefault(); changeQuery({ keyword: keyword.trim() || undefined, page: 1 }); }}>
         <label>Tìm kiếm<input value={keyword} maxLength={200} onChange={e => setKeyword(e.target.value)} placeholder="Tên sản phẩm" /></label>
         <label>Danh mục<select value={query.categoryId ?? ""} onChange={e => changeQuery({ categoryId: e.target.value ? Number(e.target.value) : undefined, page: 1 })}><option value="">Tất cả</option>{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
         <label>Trạng thái<select value={query.status ?? "all"} onChange={e => changeQuery({ status: e.target.value as AdminProductQuery["status"], page: 1 })}><option value="all">Tất cả</option><option value="active">Đang hoạt động</option><option value="inactive">Đã tạm khóa</option></select></label>
         <label>Sắp xếp<select value={query.sort} onChange={e => changeQuery({ sort: e.target.value as AdminProductQuery["sort"], page: 1 })}><option value="newest">Mới nhất</option><option value="price_asc">Giá tăng dần</option><option value="price_desc">Giá giảm dần</option></select></label>
-        <button type="submit" className="tmh-ap-primary" disabled={busy}>Tìm kiếm</button>
+        <button type="submit" className="tmh-ap-primary" disabled={busy}><Icon name="search"/>Tìm kiếm</button>
       </form>
       {listError ? <p className="tmh-ap-error" role="alert">{listError} <button type="button" onClick={refresh}>Thử lại</button></p> : !result ? <p role="status">Đang tải sản phẩm…</p> : result.items.length === 0 ? <p>Không có sản phẩm phù hợp.</p> : <>
-        <div className="tmh-ap-tablewrap"><table><thead><tr><th>Mã</th><th>Sản phẩm</th><th>Danh mục</th><th>Giá bán</th><th>Tồn kho</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>{result.items.map(p => <tr key={p.id}><td>#{p.id}</td><td><div className="tmh-ap-product">{p.image && <img src={p.image} alt="" loading="lazy" />}{p.isActive ? <Link to={`/products/${p.id}`}>{p.name}</Link> : <span>{p.name}</span>}</div></td><td>{p.category}</td><td className="tmh-ap-number">{formatPrice(Number(p.price))}</td><td><span className={p.stock === 0 ? "tmh-ap-out" : ""}>{p.stock}</span></td><td><span className={p.isActive ? "tmh-ap-active" : "tmh-ap-inactive"}>{p.isActive ? "Đang hoạt động" : "Đã tạm khóa"}</span></td><td><div className="tmh-ap-actions"><button type="button" className="tmh-ap-secondary" disabled={busy} onClick={() => edit(p)} aria-label={`Sửa ${p.name}`}>Sửa</button><button type="button" className={p.isActive ? "tmh-ap-delete" : "tmh-ap-unlock"} disabled={busy} onClick={() => toggleStatus(p)} aria-label={`${p.isActive ? "Tạm khóa" : "Mở khóa"} ${p.name}`}>{p.isActive ? "Tạm khóa" : "Mở khóa"}</button></div></td></tr>)}</tbody></table></div>
+        <div className="tmh-ap-tablewrap">
+          <table aria-label="Sản phẩm"><thead><tr>{["Sản phẩm","Danh mục","Giá bán","Tồn kho","Trạng thái","Thao tác"].map(t=><th scope="col" key={t}>{t}</th>)}</tr></thead>
+          <tbody>{result.items.map(p => <tr key={p.id}>
+            <td><div className="tmh-ap-product">
+              <Thumbnail key={p.image} src={p.image}/>
+              <div>{p.isActive ? <Link to={`/products/${p.id}`}>{p.name}</Link> : <span>{p.name}</span>}<small>#{p.id}</small></div>
+            </div></td>
+            <td>{p.category}</td>
+            <td className="tmh-ap-number">{formatPrice(Number(p.price))}</td>
+            <td><span className={p.stock === 0 ? "tmh-ap-out" : ""}>{p.stock === 0 ? "Hết hàng" : p.stock}</span></td>
+            <td><span className={p.isActive ? "tmh-ap-active" : "tmh-ap-inactive"}>{p.isActive ? "Hoạt động" : "Tạm khóa"}</span></td>
+            <td><div className="tmh-ap-actions">
+              <button type="button" className="ap-icon" disabled={busy} onClick={()=>edit(p)} title="Sửa" aria-label={`Sửa ${p.name}`}><Icon name="edit"/></button>
+              <button type="button" className="ap-icon" disabled={busy} onClick={()=>ask(p)} title={p.isActive?"Tạm khóa":"Mở khóa"} aria-label={`${p.isActive?"Tạm khóa":"Mở khóa"} ${p.name}`}><Icon name={p.isActive?"lock":"unlock"}/></button>
+            </div></td>
+          </tr>)}</tbody></table>
+        </div>
         <div className="tmh-ap-pagination"><button className="tmh-ap-secondary" type="button" disabled={busy || result.page <= 1} onClick={() => changeQuery({ page: result.page - 1 })}>← Trước</button><span>Trang {result.page}/{result.totalPages}</span><button className="tmh-ap-secondary" type="button" disabled={busy || result.page >= result.totalPages} onClick={() => changeQuery({ page: result.page + 1 })}>Sau →</button></div>
       </>}
     </section>
